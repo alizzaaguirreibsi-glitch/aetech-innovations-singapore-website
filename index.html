@@ -120,6 +120,202 @@
         </div>
       </section>
 
+      <!-- FEATURED EVENT: latest event recap with a photo strip.
+           Styles: bottom of css/index.css  |  Behaviour: bottom of js/index.js
+           Photos: list each one once, the script handles the looping.
+           Each alt text is also the caption in the photo viewer. -->
+      <section
+        class="featured-event"
+        id="featured-event"
+        aria-labelledby="featured-event-title"
+      >
+        <header class="fe-header" data-reveal>
+          <span class="fe-label">Featured Event</span>
+          <h2 id="featured-event-title">2nd Sustainnovation Forum 2026</h2>
+          <p class="fe-meta">
+            <span>13 November 2026</span>
+            <span>Hilton Clark Sun Valley Resort, Pampanga</span>
+          </p>
+          <p class="fe-lede">
+            AETECH Innovations and the Filipino Inventors Society brought
+            together speakers and partners from across ASEAN and Asia Pacific
+            for a day on AI, semiconductors and smart cities.
+          </p>
+        </header>
+
+        <div
+          class="gal"
+          id="gallery-widget"
+          role="region"
+          aria-label="2nd Sustainnovation Forum 2026 photo gallery"
+        >
+          <div class="gal-viewport">
+            <div class="gal-track">
+              <ul class="gal-group">
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity.jpg"
+                      alt="Speakers, partners and delegates gather on stage for the group photo at the 2nd Sustainnovation Forum 2026"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity2.jpg"
+                      alt="Close-up of signatories at the signing table beneath the forum backdrop"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity3.jpg"
+                      alt="Champion City honorees pose with a plaque on stage"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity4.jpg"
+                      alt="Delegates and partners pose together on stage"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity5.jpg"
+                      alt="Delegates hold up signed documents at the signing ceremony"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity6.jpg"
+                      alt="A Champion City award is presented on stage"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity7.jpg"
+                      alt="Signing ceremony on stage, wide view"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/smartcity8.jpg"
+                      alt="Delegates wearing forum sashes pose with certificates on stage"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/forum2026-09.avif"
+                      alt="Champion City honorees with their plaque on stage"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+                <li class="gal-card">
+                  <button type="button" class="gal-open">
+                    <img
+                      src="/assets/forum2026-10.avif"
+                      alt="Signatories at the table during the signing ceremony"
+                      width="1600"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="gal-arrow gal-prev"
+            aria-label="Scroll photos back"
+          >
+            &#8592;
+          </button>
+          <button
+            type="button"
+            class="gal-arrow gal-next"
+            aria-label="Scroll photos forward"
+          >
+            &#8594;
+          </button>
+        </div>
+
+        <div class="fe-actions">
+          <a href="/pages/scse-2027.html" class="hero-btn hero-btn-primary">
+            <span>See SCSE 2027</span>
+            <svg
+              class="btn-arrow"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#events" class="hero-btn hero-btn-secondary">
+            <span>More events</span>
+          </a>
+        </div>
+      </section>
+
       <!-- ABOUT AETECH -->
       <section class="about-intro" id="about-intro">
         <div class="about-intro-container">
@@ -166,178 +362,111 @@
               decoding="async"
             />
           </div>
-
-          <ul class="about-intro-focus" aria-label="Our focus areas">
-            <li data-reveal>
-              <span class="about-intro-focus-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M3 21V9l6-3v15M9 21V4l6 3v14M15 21V11l6 2v8M3 21h18"
-                  />
-                </svg>
-              </span>
-              Smart City Solutions
-            </li>
-            <li data-reveal style="--reveal-delay: 80ms">
-              <span class="about-intro-focus-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="7" y="7" width="10" height="10" rx="2" />
-                  <path
-                    d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"
-                  />
-                </svg>
-              </span>
-              Artificial Intelligence
-            </li>
-            <li data-reveal style="--reveal-delay: 160ms">
-              <span class="about-intro-focus-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M2 9l10-5 10 5-10 5-10-5z" />
-                  <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
-                </svg>
-              </span>
-              Education &amp; Training
-            </li>
-            <li data-reveal style="--reveal-delay: 240ms">
-              <span class="about-intro-focus-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3l9 5-9 5-9-5 9-5z" />
-                  <path d="M3 13l9 5 9-5" />
-                </svg>
-              </span>
-              Digital Transformation
-            </li>
-          </ul>
         </div>
       </section>
 
       <!-- VISION SECTION -->
       <section class="vision" id="vision">
-        <!-- Parallelogram frame with rounded LEFT corners (r = 76) -->
-        <svg
-          class="vision-clip-defs"
-          width="0"
-          height="0"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <clipPath id="visionFrameClip" clipPathUnits="objectBoundingBox">
-              <path
-                d="M0.2115,0 L1,0 L1,1 L0.09434,1 C0.04634,1 0.010927,0.9283 0.022341,0.85397 L0.13932,0.09036 C0.14741,0.03732 0.17727,0 0.2115,0 Z"
-              />
-            </clipPath>
-          </defs>
-        </svg>
-
-        <div class="vision-container">
-          <!-- LEFT: CONTENT -->
-          <div class="vision-content">
-            <span class="vision-label" data-reveal>Our Vision</span>
-
-            <h2 data-reveal="style= --reveal-delay: 120ms">
-              We're Here to Drive<br />
+        <div class="vision-bento">
+          <!-- VISION: heading, intro, stats and focus areas -->
+          <div class="vb-main" data-reveal>
+            <span class="vb-label">Our Vision</span>
+            <h2>
+              We’re Here to Drive<br />
               the Future of<br />
               <span>Digital Communities</span>
             </h2>
-
-            <!-- FIXED: replaced <span class="vl"> approach with a clean <p> -->
-            <p class="vision-body" data-reveal="style= --reveal-delay: 120ms">
+            <p class="vb-body">
               At AETECH Innovations, our mission is to drive digital
               transformation across various sectors. We focus on empowering
               communities through innovative strategies and advanced
               technologies that enhance urban living.
             </p>
 
-            <div
-              class="vision-stats"
-              data-reveal="style= --reveal-delay: 120ms"
-            >
-              <div class="vision-stat">
-                <h3>Trusted</h3>
-                <p>By Industry Partners</p>
+            <div class="vb-foot">
+              <div class="vb-stats">
+                <div>
+                  <h3>Trusted</h3>
+                  <p>By Industry Partners</p>
+                </div>
+                <div>
+                  <h3>Growing</h3>
+                  <p>Across SG and PH</p>
+                </div>
               </div>
-              <div class="vision-stat">
-                <h3>Growing</h3>
-                <p>Across SG and PH</p>
-              </div>
+
+              <ul class="vb-focus" aria-label="Our focus areas">
+                <li><i>01</i>Smart City Solutions</li>
+                <li><i>02</i>Artificial Intelligence</li>
+                <li><i>03</i>Education &amp; Training</li>
+                <li><i>04</i>Digital Transformation</li>
+              </ul>
             </div>
           </div>
 
-          <!-- RIGHT: IMAGE (flush with the right edge) -->
-          <div class="vision-right">
-            <div
-              class="vision-image"
-              data-reveal="style= --reveal-delay: 120ms"
-            >
+          <!-- PHOTO: framed image with a link to the product -->
+          <figure class="vb-photo" data-reveal style="--reveal-delay: 120ms">
+            <div class="vb-frame">
               <img
                 src="/assets/vision-robot.avif"
-                alt="Robotics technology in an engineering laboratory"
+                alt="BANTAI quadruped robot in a robotics laboratory"
+                loading="lazy"
+                decoding="async"
+              />
+              <a
+                class="vb-photo-link"
+                href="/pages/services-products.html#robotics"
+                aria-label="BANTAI Quadruped Robot - view in our products"
+              >
+                <span class="vb-photo-title">BANTAI Quadruped Robot</span>
+                <span class="vb-photo-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </figure>
+
+          <!-- THREE PILLARS -->
+          <article class="vb-pillar" data-reveal style="--reveal-delay: 120ms">
+            <div class="vb-ci">
+              <img
+                src="/assets/smart-cities.jpg"
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
             </div>
-          </div>
-
-          <!-- THREE FEATURE CARDS -->
-          <div class="vision-features">
-            <article
-              class="vision-feature"
-              data-reveal="style= --reveal-delay: 120ms"
-            >
-              <div class="feature-icon">
-                <img
-                  src="/assets/smart-cities.jpg"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="feature-content">
-                <h3>Smart Solutions<br />for Cities</h3>
-                <div class="feature-line"></div>
-                <p>Building connected and sustainable urban environments.</p>
-              </div>
-            </article>
-
-            <article
-              class="vision-feature"
-              data-reveal="style= --reveal-delay: 160ms"
-            >
-              <div class="feature-icon">
-                <img
-                  src="/assets/education.jpg"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="feature-content">
-                <h3>Education<br />for the Future</h3>
-                <div class="feature-line"></div>
-                <p>Inspiring minds with technology and real-world learning.</p>
-              </div>
-            </article>
-
-            <article
-              class="vision-feature"
-              data-reveal="style= --reveal-delay: 200ms"
-            >
-              <div class="feature-icon">
-                <img
-                  src="/assets/engineering.jpg"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="feature-content">
-                <h3>Engineering<br />Tomorrow</h3>
-                <div class="feature-line"></div>
-                <p>Innovating with intelligence to shape a better tomorrow.</p>
-              </div>
-            </article>
-          </div>
+            <div>
+              <h3>Smart Solutions for Cities</h3>
+              <p>Building connected and sustainable urban environments.</p>
+            </div>
+          </article>
+          <article class="vb-pillar" data-reveal style="--reveal-delay: 160ms">
+            <div class="vb-ci">
+              <img
+                src="/assets/education.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h3>Education for the Future</h3>
+              <p>Inspiring minds with technology and real-world learning.</p>
+            </div>
+          </article>
+          <article class="vb-pillar" data-reveal style="--reveal-delay: 200ms">
+            <div class="vb-ci">
+              <img
+                src="/assets/engineering.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h3>Engineering Tomorrow</h3>
+              <p>Innovating with intelligence to shape a better tomorrow.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -644,6 +773,28 @@
     </main>
 
     <div data-include="footer"></div>
+
+    <!-- Photo viewer (opened by clicking a photo in the Featured Event strip) -->
+    <dialog class="lb" id="gal-lightbox" aria-label="Photo viewer">
+      <button type="button" class="lb-close" aria-label="Close viewer">
+        &#215;
+      </button>
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">
+        &#8592;
+      </button>
+      <figure class="lb-stage">
+        <div class="lb-frame">
+          <img class="lb-img" alt="" />
+        </div>
+        <figcaption class="lb-cap">
+          <span class="lb-count"></span>
+          <span class="lb-text"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lb-nav lb-next" aria-label="Next photo">
+        &#8594;
+      </button>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="/js/layout.js" defer></script>
