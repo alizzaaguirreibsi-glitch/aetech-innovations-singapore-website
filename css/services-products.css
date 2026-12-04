@@ -1421,48 +1421,35 @@ select {
    07. ROBOTICS
    FULL-WIDTH DARK SECTION
 ========================================================= */
-
 .robotics-section {
   position: relative;
   z-index: 2;
-
   width: 100vw;
-
   margin-left: calc(50% - 50vw);
-
   overflow: hidden;
-
   background:
-    radial-gradient(circle at 50% 45%, rgba(10, 75, 180, 0.5), transparent 48%),
-    radial-gradient(
-      circle at 88% 60%,
-      rgba(18, 105, 220, 0.2),
-      transparent 30%
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(220, 235, 248, 0.45) 45%,
+      rgba(190, 215, 240, 0.10) 100%
     ),
-    linear-gradient(135deg, #020b18 0%, #06162b 48%, #03101f 100%);
-
-  color: #ffffff;
+    url('../assets/robot-bg1.png') center center / cover no-repeat;
+  color: #07162f;
 }
-
 /* Subtle technology pattern */
 
 .robotics-section::before {
   content: "";
-
   position: absolute;
-
   inset: 0;
-
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.07) 1px,
+    rgba(0, 0, 0, 0.04) 1px,
     transparent 1px
   );
-
   background-size: 24px 24px;
-
-  opacity: 0.2;
-
+  opacity: 0.5;
   pointer-events: none;
 }
 
@@ -1507,18 +1494,40 @@ select {
   padding: 90px 0 105px;
 }
 
+/* ── ROBOTICS background watermark text ── */
+.robotics-bg-text {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(80px, 14vw, 190px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(60, 90, 150, 0.45);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  z-index: 1;
+}
+
 /* Robotics heading */
 
 .robotics-section .product-section-heading h3 {
-  color: #ffffff;
+  color: #07162f;
 }
 
 .robotics-section .product-section-heading p {
-  color: rgba(255, 255, 255, 0.72);
+  color: #445566;
 }
 
 .robotics-section .products-section-label {
   color: #f28a00;
+}
+
+.robotics-section .products-view-link {
+  color: #07162f;
 }
 
 .robotics-section .products-view-link {
@@ -3441,15 +3450,74 @@ select {
 }
 
 /* =================================================
-   EDUCATION VIDEO
+   EDUCATION & TRAINING (dark navy)
+   Layout: centered label + heading, video (left) with
+   deep shadow, description (right).
 ================================================== */
 
 .education-video-section {
+  --edu-navy-950: #060e1d;
+  --edu-navy-900: #0a1730;
+  --edu-navy-800: #0e1f40;
+  --edu-orange: #fca311;
+
   position: relative;
-  width: 100%;
-  background-color: #ffffff;
-  color: #14213d;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  color: #ffffff;
   overflow: hidden;
+  isolation: isolate;
+
+  /* Dark navy base with low-opacity orange glows (top-left, bottom-right)
+     and a faint blue lift behind the content. */
+  background:
+    radial-gradient(
+      ellipse 55% 45% at 6% 0%,
+      rgba(252, 163, 17, 0.16) 0%,
+      rgba(252, 163, 17, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 100% 100%,
+      rgba(252, 163, 17, 0.1) 0%,
+      rgba(252, 163, 17, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 40% 60%,
+      rgba(40, 90, 170, 0.18) 0%,
+      rgba(40, 90, 170, 0) 70%
+    ),
+    linear-gradient(
+      160deg,
+      var(--edu-navy-950) 0%,
+      var(--edu-navy-900) 48%,
+      var(--edu-navy-800) 100%
+    );
+}
+
+/* Decorative outline circles (top-right / bottom-left) */
+.education-video-section::before,
+.education-video-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.education-video-section::before {
+  width: 520px;
+  height: 520px;
+  right: -280px;
+  top: -270px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.education-video-section::after {
+  width: 280px;
+  height: 280px;
+  left: -180px;
+  bottom: 70px;
+  border: 1px solid rgba(252, 163, 17, 0.16);
 }
 
 /* =================================================
@@ -3457,23 +3525,25 @@ select {
 ================================================== */
 
 .education-video-container {
+  position: relative;
   width: min(1380px, 90%);
   margin: 0 auto;
   padding: 115px 0 125px;
 }
 
 /* =================================================
-   SECTION LABEL
+   SECTION LABEL (centered)
 ================================================== */
 
 .education-video-container > .education-video-label {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
 
   margin-bottom: 24px;
 
-  color: #fca311;
+  color: var(--edu-orange);
 
   font-size: 13px;
   font-weight: 700;
@@ -3486,34 +3556,36 @@ select {
   width: 48px;
   height: 2px;
 
-  background-color: #fca311;
+  background-color: var(--edu-orange);
 }
 
 /* =================================================
-   TITLE
+   TITLE (centered)
 ================================================== */
 
 .education-video-section h2 {
-  max-width: 950px;
+  max-width: none;
 
-  margin: 0 0 75px;
+  margin: 0 0 64px;
 
-  color: #14213d;
+  color: #ffffff;
 
-  font-size: clamp(58px, 7vw, 94px);
-  line-height: 0.98;
+  font-size: 80px;
+  line-height: 1;
 
   font-weight: 300;
   letter-spacing: -4px;
+
+  text-align: center;
 }
 
 .education-video-section h2 span {
-  color: #fca311;
+  color: var(--edu-orange);
   font-weight: 500;
 }
 
 /* =================================================
-   CONTENT
+   CONTENT GRID
 ================================================== */
 
 .education-video-content {
@@ -3527,10 +3599,10 @@ select {
 }
 
 /* =================================================
-   VIDEO
+   VIDEO (left) with shadow
 ================================================== */
 
-.education-video {
+.education-video.custom-video-player {
   position: relative;
 
   width: 100%;
@@ -3541,9 +3613,12 @@ select {
 
   border-radius: 24px;
 
-  background-color: #07182d;
+  background-color: #040b17;
 
-  box-shadow: 0 25px 60px rgba(20, 33, 61, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 80px -10px rgba(0, 0, 0, 0.65),
+    0 0 120px rgba(252, 163, 17, 0.12);
 }
 
 .education-video video {
@@ -3555,10 +3630,6 @@ select {
   object-fit: cover;
 }
 
-/* =================================================
-   VIDEO OVERLAY
-================================================== */
-
 .education-video-overlay {
   position: absolute;
 
@@ -3566,86 +3637,18 @@ select {
 
   background: linear-gradient(
     to bottom,
-    rgba(7, 24, 45, 0.2),
+    rgba(6, 14, 29, 0.15),
     transparent 45%,
-    rgba(7, 24, 45, 0.78)
+    rgba(6, 14, 29, 0.78)
   );
 
   pointer-events: none;
 }
 
-/* =================================================
-   VIDEO LABEL
-================================================== */
-
-.education-video-label-overlay {
-  position: absolute;
-
-  top: 22px;
-  left: 22px;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-
-  padding: 9px 13px;
-
-  border: 1px solid rgba(255, 255, 255, 0.18);
-
-  border-radius: 30px;
-
-  background: rgba(20, 33, 61, 0.72);
-
-  backdrop-filter: blur(8px);
-
-  color: #ffffff;
-
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.education-video-label-overlay span {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background-color: #fca311;
-}
+/* Caption position/size come from the shared .custom-video-player rules */
 
 /* =================================================
-   VIDEO CAPTION
-================================================== */
-
-.education-video-caption {
-  position: absolute;
-
-  left: 25px;
-  bottom: 23px;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 5px;
-}
-
-.education-video-caption strong {
-  color: #ffffff;
-
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.education-video-caption span {
-  color: rgba(255, 255, 255, 0.62);
-
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-/* =================================================
-   TEXT
+   TEXT (right)
 ================================================== */
 
 .education-video-text {
@@ -3657,7 +3660,7 @@ select {
 
   margin-bottom: 22px;
 
-  color: #fca311;
+  color: var(--edu-orange);
 
   font-size: 12px;
   font-weight: 700;
@@ -3668,9 +3671,9 @@ select {
 .education-video-text h3 {
   margin: 0 0 28px;
 
-  color: #14213d;
+  color: #ffffff;
 
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: 30px;
 
   line-height: 1.08;
 
@@ -3682,7 +3685,7 @@ select {
 .education-video-text p {
   margin: 0 0 25px;
 
-  color: #34445c;
+  color: rgba(255, 255, 255, 0.72);
 
   font-size: 16px;
 
@@ -3701,16 +3704,18 @@ select {
 
   margin-top: 12px;
 
-  color: #14213d;
+  color: #ffffff;
 
   text-decoration: none;
 
   font-size: 13px;
   font-weight: 700;
+
+  transition: color 0.25s ease;
 }
 
 .education-video-link span {
-  color: #fca311;
+  color: var(--edu-orange);
 
   font-size: 19px;
 
@@ -3718,7 +3723,7 @@ select {
 }
 
 .education-video-link:hover {
-  color: #fca311;
+  color: var(--edu-orange);
 }
 
 .education-video-link:hover span {
@@ -3734,13 +3739,23 @@ select {
     padding: 90px 0 100px;
   }
 
+  .education-video-section h2 {
+    margin-bottom: 55px;
+  }
+
   .education-video-content {
     grid-template-columns: 1fr;
     gap: 55px;
   }
 
+  .education-video.custom-video-player {
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
   .education-video-text {
     max-width: 750px;
+    margin: 0 auto;
   }
 }
 
@@ -3754,12 +3769,17 @@ select {
     padding: 70px 0 80px;
   }
 
+  .education-video-container > .education-video-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
   .education-video-section h2 {
     margin-bottom: 40px;
 
-    font-size: clamp(46px, 13vw, 62px);
+    font-size: clamp(42px, 12vw, 58px);
 
-    line-height: 1;
+    line-height: 1.02;
 
     letter-spacing: -2px;
   }
@@ -3768,31 +3788,14 @@ select {
     gap: 40px;
   }
 
-  .education-video {
+  .education-video.custom-video-player {
     aspect-ratio: 4 / 3;
     border-radius: 18px;
   }
 
-  .education-video-label-overlay {
-    top: 15px;
-    left: 15px;
-
-    padding: 8px 11px;
-
-    font-size: 9px;
-  }
-
-  .education-video-caption {
-    left: 17px;
-    bottom: 17px;
-  }
-
-  .education-video-caption strong {
-    font-size: 16px;
-  }
-
-  .education-video-caption span {
-    font-size: 10px;
+  /* Caption would overlap the text baked into the video on small screens */
+  .education-video .education-video-caption {
+    display: none;
   }
 
   .education-video-text h3 {
@@ -3803,4 +3806,74 @@ select {
     font-size: 14px;
     line-height: 1.75;
   }
+}
+
+/* =================================================
+   EDUCATION: text colours locked with #education so older
+   light-theme rules can never override them
+================================================== */
+
+#education .education-video-container > .education-video-label,
+#education h2,
+#education .education-video-text h3,
+#education .education-video-link {
+  color: #ffffff;
+}
+
+#education .education-video-container > .education-video-label,
+#education h2 span,
+#education .education-video-number,
+#education .education-video-link span {
+  color: #fca311;
+}
+
+#education h2 {
+  text-align: center;
+}
+
+#education .education-video-text p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#education .education-video-link:hover {
+  color: #fca311;
+}
+
+/* =================================================
+   EDUCATION: full-bleed width locked with #education so it
+   always spans the whole window, whatever other rules exist
+================================================== */
+
+#education.education-video-section {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* EDUCATION: centered heading (overrides any old max-width / left margin) */
+#education .education-video-container > h2 {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* EDUCATION: heading pinned to the centre of the window.
+   Uses the full window width, so no container/max-width/margin rule
+   elsewhere can push it off-centre. Keep this block LAST in the file. */
+#education .education-video-container > h2 {
+  display: block;
+  box-sizing: border-box;
+  float: none;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  padding: 0 5%;
+  text-align: center;
 }
