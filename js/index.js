@@ -472,3 +472,107 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 })();
+
+/* =========================================
+   EVENTS TIMELINE: line + dots follow the scroll
+   Fills the orange line down to where the visitor is reading and
+   lights each dot as the line reaches it.
+========================================= */
+(() => {
+  const init = () => {
+    const list = document.querySelector(".events-list");
+    if (!list) return;
+
+    const rows = [...list.querySelectorAll(".event-row")];
+    if (!rows.length) return;
+
+    const hasUpcoming = rows[0].classList.contains("event-row-upcoming");
+    const dotRows = rows.filter(
+      (row) => !row.classList.contains("event-row-upcoming"),
+    );
+    const dots = dotRows.map((row) => row.querySelector(".event-node"));
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const READ_LINE = 0.6; // 0.6 = the line fills to 60% down the screen
+    const EASE = 0.12; // lower = smoother and slower, higher = snappier
+
+    let startY = 0;
+    let total = 1;
+    let dotY = [];
+    let target = 0;
+    let current = 0;
+    let markerY = 0;
+    let frame = 0;
+
+    const centerOf = (row) => {
+      const dot = row.querySelector(".event-node");
+      return row.offsetTop + dot.offsetTop + dot.offsetHeight / 2;
+    };
+
+    // Measure where the line starts/ends (re-run on resize / image load)
+    const measure = () => {
+      // The dashed "upcoming" part stays static; the fill starts below it
+      startY = hasUpcoming && rows[1] ? rows[1].offsetTop : centerOf(rows[0]);
+      total = Math.max(centerOf(rows[rows.length - 1]) - startY, 1);
+      dotY = dotRows.map(centerOf);
+
+      list.style.setProperty("--tl-start", startY + "px");
+      list.style.setProperty("--tl-total", total + "px");
+      readTarget();
+      if (reduceMotion) current = target;
+      paint();
+    };
+
+    const readTarget = () => {
+      markerY =
+        window.innerHeight * READ_LINE - list.getBoundingClientRect().top;
+      target = Math.min(Math.max(markerY - startY, 0), total);
+    };
+
+    const paint = () => {
+      list.style.setProperty("--tl-fill", (current / total).toFixed(4));
+      list.style.setProperty("--tl-y", current.toFixed(1) + "px");
+      list.style.setProperty(
+        "--tl-head",
+        current > 2 && current < total - 2 ? 1 : 0,
+      );
+      dots.forEach((dot, i) => {
+        dot.classList.toggle(
+          "is-reached",
+          markerY >= dotY[i] && startY + current >= dotY[i] - 1,
+        );
+      });
+    };
+
+    const tick = () => {
+      current += (target - current) * EASE;
+      if (Math.abs(target - current) < 0.4) current = target;
+      paint();
+      frame = current !== target ? requestAnimationFrame(tick) : 0;
+    };
+
+    const onScroll = () => {
+      readTarget();
+      if (reduceMotion) {
+        current = target;
+        paint();
+      } else if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(list);
+    measure();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

@@ -1200,34 +1200,83 @@ body {
   letter-spacing: -1.3px;
   text-wrap: balance;
 }
-
 /* =========================================
-   EVENTS LIST
+   EVENTS LIST: VERTICAL TIMELINE
+   (newest / upcoming on top, oldest at the bottom)
 ========================================= */
-
 .events-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(38px, 5vw, 68px);
 }
 
-.event-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-  align-items: center;
-  gap: clamp(28px, 3.2vw, 48px);
-  min-width: 0;
-}
-
+/* One row = [image or text] | node | [text or image] */
+.event-row,
 .event-row-image-right {
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+  --tl-orange: #f28c28;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  padding-block: clamp(26px, 3.4vw, 46px);
+}
+
+/* The timeline line: one segment per row so it joins up */
+.event-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(242, 140, 40, 0.4);
+}
+
+.event-row:first-child::before {
+  top: 50%;
+}
+
+.event-row:last-child::before {
+  bottom: 50%;
+}
+
+/* Dashed line under the upcoming event = "not yet happened" */
+.event-row-upcoming::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--tl-orange) 0 7px,
+    transparent 7px 14px
+  );
+  opacity: 0.75;
+}
+
+/* The dot on the line */
+.event-node {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tl-orange);
+  box-shadow:
+    0 0 0 5px #fff,
+    0 0 0 7px rgba(242, 140, 40, 0.35);
+}
+
+.event-row-upcoming .event-node {
+  background: #fff;
+  border: 3px dashed var(--tl-orange);
+  box-shadow: 0 0 0 5px #fff;
 }
 
 /* =========================================
    EVENT IMAGES
 ========================================= */
 
-.event-image {
+.event-image,
+.event-media {
   display: block;
   position: relative;
   width: 100%;
@@ -1247,7 +1296,15 @@ body {
   appearance: none;
 }
 
-.event-image img {
+/* Upcoming image is a link, not a zoom */
+.event-media {
+  cursor: pointer;
+  outline: 2px solid #f28c28;
+  outline-offset: 6px;
+}
+
+.event-image img,
+.event-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1257,11 +1314,14 @@ body {
 }
 
 .event-image:hover img,
-.event-image:focus-visible img {
+.event-image:focus-visible img,
+.event-media:hover img,
+.event-media:focus-visible img {
   transform: scale(1.035);
 }
 
-.event-image:focus-visible {
+.event-image:focus-visible,
+.event-media:focus-visible {
   outline: 3px solid #1675c5;
   outline-offset: 4px;
 }
@@ -1273,6 +1333,35 @@ body {
 .event-info {
   min-width: 0;
   padding: 4px 0;
+}
+
+/* Date pill above each event */
+.event-date {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(242, 140, 40, 0.13);
+  color: #b85a0f;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+/* "Upcoming" tag, only on the future event */
+.event-badge {
+  display: inline-block;
+  margin: 0 8px 12px 0;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #f28c28;
+  color: #fff;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .event-category {
@@ -1317,6 +1406,42 @@ body {
   line-height: 1.58;
 }
 
+/* Button on the upcoming event */
+.event-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #f28c28;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.event-cta svg {
+  transition: transform 0.25s ease;
+}
+
+.event-cta:hover {
+  background: #d96f1d;
+  transform: translateY(-1px);
+}
+
+.event-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.event-cta:focus-visible {
+  outline: 3px solid #1675c5;
+  outline-offset: 3px;
+}
+
 /* =========================================
    TABLET
 ========================================= */
@@ -1337,14 +1462,9 @@ body {
     width: min(900px, calc(100% - 48px));
   }
 
-  .events-list {
-    gap: 44px;
-  }
-
   .event-row,
   .event-row-image-right {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    gap: 26px;
+    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
   }
 
   .event-info h3 {
@@ -1358,7 +1478,7 @@ body {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE: line moves to the left edge
 ========================================= */
 
 @media (max-width: 680px) {
@@ -1393,19 +1513,38 @@ body {
     line-height: 1.15;
   }
 
-  .events-list {
-    gap: 38px;
-  }
-
   .event-row,
   .event-row-image-right {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 19px;
+    padding: 28px 0 28px 40px;
   }
 
-  /* Keep images above the text on mobile */
+  /* Line sits at the left; it starts/ends at the first/last dot */
+  .event-row::before {
+    top: 0;
+    bottom: 0;
+    left: 9px;
+  }
+
+  .event-row:first-child::before {
+    top: 36px;
+  }
+
+  .event-row:last-child::before {
+    bottom: auto;
+    height: 36px;
+  }
+
+  .event-node {
+    position: absolute;
+    top: 28px;
+    left: 0;
+  }
+
+  /* Images always above the text on mobile */
   .event-row-image-right .event-image {
     order: 0;
   }
@@ -1414,10 +1553,15 @@ body {
     order: 1;
   }
 
-  .event-image {
+  .event-image,
+  .event-media {
     width: 100%;
     aspect-ratio: 1.5 / 1;
     border-radius: 8px;
+  }
+
+  .event-media {
+    outline-offset: 4px;
   }
 
   .event-info {
@@ -1469,6 +1613,90 @@ body {
 
   .events-header h2 {
     font-size: clamp(27px, 8vw, 34px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-image img,
+  .event-media img,
+  .event-cta,
+  .event-cta svg {
+    transition: none;
+  }
+}
+/* =========================================
+   TIMELINE: SCROLL-LINKED PROGRESS LINE
+   JS (bottom of js/index.js) sets these variables on .events-list:
+   --tl-start, --tl-total, --tl-fill (0 to 1), --tl-y, --tl-head
+========================================= */
+.events-list {
+  position: relative;
+}
+
+/* The glowing fill that follows the visitor's scroll */
+.events-list::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: var(--tl-start, 0px);
+  left: 50%;
+  width: 2px;
+  height: var(--tl-total, 0px);
+  margin-left: -1px;
+  background: #f28c28;
+  transform: scaleY(var(--tl-fill, 0));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+/* The bright head at the tip of the fill */
+.events-list::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--tl-start, 0px) - 6px);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #f28c28;
+  box-shadow:
+    0 0 0 4px rgba(242, 140, 40, 0.25),
+    0 0 14px rgba(242, 140, 40, 0.7);
+  opacity: var(--tl-head, 0);
+  transform: translateY(var(--tl-y, 0px));
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Dots: hollow until the line reaches them, then they fill */
+.event-row:not(.event-row-upcoming) .event-node {
+  box-sizing: border-box;
+  border: 3px solid rgba(242, 140, 40, 0.45);
+  background: #fff;
+  box-shadow: 0 0 0 5px #fff;
+  transform: scale(0.85);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-row:not(.event-row-upcoming) .event-node.is-reached {
+  border-color: #f28c28;
+  background: #f28c28;
+  box-shadow:
+    0 0 0 5px #fff,
+    0 0 0 8px rgba(242, 140, 40, 0.3);
+  transform: scale(1);
+}
+
+@media (max-width: 680px) {
+  .events-list::after,
+  .events-list::before {
+    left: 9px;
   }
 }
 
