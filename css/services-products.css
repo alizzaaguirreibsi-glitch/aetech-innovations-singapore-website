@@ -40,6 +40,94 @@ select {
 }
 
 /* =========================================================
+   SECTION BACKGROUNDS: the ONE place to set images + tint
+   ---------------------------------------------------------
+   Page rhythm (dark navy / light, alternating):
+     1 Hero ........ dark   (own image, untouched)
+     2 Featured .... light  #featured-product
+     3 Robotics .... NAVY   #robotics
+     4 Tablets ..... light  #tablets
+     5 Offers ...... NAVY   #other-offers
+     6 What we do .. light  #what-we-do
+     7 Education ... NAVY   #education
+
+   For every section:
+     --bg-image     your picture. Add the filename inside url("../assets/")
+                    e.g. url("../assets/robotics-bg.jpg")
+     --bg-tint      0   = picture fully visible
+                    1   = solid tint colour (picture hidden)
+                    0.6 to 0.9 is a good range for readable text
+     --bg-tint-rgb  tint colour as R, G, B (navy or light by default)
+     --bg-position  focal point, e.g. center / left top / 70% 30%
+     --bg-size      cover (fills) or contain
+========================================================= */
+
+:root {
+  --navy-rgb: 7, 24, 45;
+  --light-rgb: 244, 248, 251;
+}
+
+#featured-product,
+#robotics,
+#tablets,
+#other-offers,
+#what-we-do,
+#education {
+  --bg-position: center;
+  --bg-size: cover;
+
+  /* Internal: tint layer on top of the picture. Do not edit. */
+  --bg-layer:
+    linear-gradient(
+      rgba(var(--bg-tint-rgb), var(--bg-tint)),
+      rgba(var(--bg-tint-rgb), var(--bg-tint))
+    ),
+    var(--bg-image) var(--bg-position) / var(--bg-size) no-repeat;
+}
+
+/* 2. FEATURED: light */
+#featured-product {
+  --bg-image: url("../assets/aboutbg1.jpg");
+  --bg-tint: 0.85;
+  --bg-tint-rgb: 237, 245, 248;
+}
+
+/* 3. ROBOTICS: navy */
+#robotics {
+  --bg-image: url("../assets/servicebg4.jpg");
+  --bg-tint: 0.85;
+  --bg-tint-rgb: var(--navy-rgb);
+}
+
+/* 4. TABLETS: light */
+#tablets {
+  --bg-image: url("../assets/");
+  --bg-tint: 0.9;
+  --bg-tint-rgb: var(--light-rgb);
+}
+
+/* 5. OTHER OFFERS: navy */
+#other-offers {
+  --bg-image: url("../assets/");
+  --bg-tint: 0.85;
+  --bg-tint-rgb: var(--navy-rgb);
+}
+
+/* 6. WHAT WE DO: light */
+#what-we-do {
+  --bg-image: url("../assets/");
+  --bg-tint: 0.88;
+  --bg-tint-rgb: 228, 238, 243;
+}
+
+/* 7. EDUCATION: navy */
+#education {
+  --bg-image: url("../assets/");
+  --bg-tint: 0.85;
+  --bg-tint-rgb: 10, 23, 48;
+}
+
+/* =========================================================
    03. SERVICES HERO  (robot dog background layout)
 ========================================================= */
 
@@ -766,6 +854,157 @@ html {
 }
 
 /* =========================================================
+   HERO ENTRANCE ANIMATION
+   Content appears one by one, in this order:
+   label > heading > text > buttons > spec cards > video card >
+   thumbnails > scroll hint. Pure CSS, no JavaScript.
+   Tune it here (set --hero-anim-step to 0ms to show all at once).
+========================================================= */
+
+.services-hero {
+  --hero-anim-start: 250ms; /* wait before the first item */
+  --hero-anim-step: 110ms; /* gap between one item and the next */
+  --hero-anim-duration: 800ms; /* how long each item takes */
+  --hero-anim-distance: 28px; /* how far items travel in */
+  --hero-anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-anim-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--hero-anim-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-bg-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* "backwards" fill: items wait hidden during their delay, then return to
+   their normal styles, so hover effects keep working afterwards. */
+.services-hero-label,
+.services-hero h1,
+.services-hero-content > p,
+.services-hero-actions > *,
+.hero-feature-card,
+.hero-video-card,
+.hero-product-thumb,
+.services-scroll {
+  animation: hero-rise var(--hero-anim-duration) var(--hero-anim-ease) backwards;
+  animation-delay: calc(
+    var(--hero-anim-start) + var(--hero-i, 0) * var(--hero-anim-step)
+  );
+}
+
+/* Order (--hero-i is the position in the sequence) */
+.services-hero-label {
+  --hero-i: 0;
+}
+.services-hero h1 {
+  --hero-i: 1;
+}
+.services-hero-content > p {
+  --hero-i: 2;
+}
+.services-hero-actions > :nth-child(1) {
+  --hero-i: 3;
+}
+.services-hero-actions > :nth-child(2) {
+  --hero-i: 4;
+}
+
+.hero-feature-card:nth-child(1) {
+  --hero-i: 5;
+}
+.hero-feature-card:nth-child(2) {
+  --hero-i: 6;
+}
+.hero-feature-card:nth-child(3) {
+  --hero-i: 7;
+}
+.hero-feature-card:nth-child(4) {
+  --hero-i: 8;
+}
+.hero-video-card {
+  --hero-i: 9;
+}
+
+.hero-product-thumb:nth-child(1) {
+  --hero-i: 10;
+}
+.hero-product-thumb:nth-child(2) {
+  --hero-i: 11;
+}
+.hero-product-thumb:nth-child(3) {
+  --hero-i: 12;
+}
+.hero-product-thumb:nth-child(4) {
+  --hero-i: 13;
+}
+.services-scroll {
+  --hero-i: 14;
+}
+
+/* The right-hand column slides in from the right instead of rising */
+.hero-feature-card,
+.hero-video-card {
+  animation-name: hero-slide-in;
+}
+
+/* Background: slow settle + the big watermark fades in first */
+.services-hero-bg {
+  animation: hero-bg-settle 2200ms var(--hero-anim-ease) backwards;
+}
+
+.services-hero-wordmark {
+  animation: hero-fade 1600ms ease-out 100ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-label,
+  .services-hero h1,
+  .services-hero-content > p,
+  .services-hero-actions > *,
+  .hero-feature-card,
+  .hero-video-card,
+  .hero-product-thumb,
+  .services-scroll,
+  .services-hero-bg,
+  .services-hero-wordmark {
+    animation: none;
+  }
+}
+
+/* =========================================================
    04. WHAT WE DO
 ========================================================= */
 
@@ -775,18 +1014,8 @@ html {
   padding: 75px 140px 110px;
   overflow: hidden;
 
-  /* top layer: white wash on the left so the text stays readable
-     bottom layer: your city image, anchored bottom-right so the buildings stay visible */
-  background:
-    linear-gradient(
-      90deg,
-      rgba(244, 248, 251, 0.9) 0%,
-      rgba(244, 248, 251, 0.65) 45%,
-      rgba(244, 248, 251, 0) 80%
-    ),
-    url("../assets/what-we-do-bg.png") right bottom / cover no-repeat;
-
-  background-color: #e4eef3; /* shown while the image loads */
+  /* picture + tint come from the SECTION BACKGROUNDS panel at the top */
+  background: var(--bg-layer), #e4eef3;
   color: #07182d;
 }
 
@@ -1284,9 +1513,9 @@ html {
 
   overflow: hidden;
 
-  padding: 0 5.5% 130px;
+  padding: 0;
 
-  background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 48%, #ffffff 100%);
+  background: none;
 
   color: #07162f;
 }
@@ -1414,15 +1643,11 @@ html {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   overflow: hidden;
+  /* picture + tint come from the SECTION BACKGROUNDS panel at the top */
   background:
-    linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(220, 235, 248, 0.45) 45%,
-      rgba(190, 215, 240, 0.1) 100%
-    ),
-    url("../assets/servicebg.jpg") center center / cover no-repeat;
-  color: #07162f;
+    var(--bg-layer),
+    linear-gradient(160deg, #0a1e38 0%, #07182d 55%, #050f1d 100%);
+  color: #ffffff;
 }
 /* Subtle technology pattern */
 
@@ -1430,9 +1655,13 @@ html {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1px
+  );
   background-size: 24px 24px;
-  opacity: 0.5;
+  opacity: 0.6;
   pointer-events: none;
 }
 
@@ -1498,19 +1727,15 @@ html {
 /* Robotics heading */
 
 .robotics-section .product-section-heading h3 {
-  color: #07162f;
+  color: #ffffff;
 }
 
 .robotics-section .product-section-heading p {
-  color: #445566;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .robotics-section .products-section-label {
   color: #f28a00;
-}
-
-.robotics-section .products-view-link {
-  color: #07162f;
 }
 
 .robotics-section .products-view-link {
@@ -2176,7 +2401,7 @@ html {
   /* Products */
 
   .products-showcase {
-    padding: 0 5% 90px;
+    padding: 0;
   }
 
   /* Section heading */
@@ -2358,6 +2583,7 @@ html {
       rgba(255, 255, 255, 0.75) 0%,
       rgba(255, 255, 255, 0) 62%
     ),
+    var(--bg-layer),
     linear-gradient(135deg, #edf5f8 0%, #e1ecf3 50%, #f4f8fb 100%);
 }
 
@@ -3357,6 +3583,7 @@ html {
       rgba(40, 90, 170, 0.18) 0%,
       rgba(40, 90, 170, 0) 70%
     ),
+    var(--bg-layer),
     linear-gradient(
       160deg,
       var(--edu-navy-950) 0%,
@@ -3750,74 +3977,103 @@ html {
 }
 
 /* =========================================================
-   ORBIT LAYOUT: TABLETS + OTHER OFFERS
+   TABLETS (light) + OTHER OFFERS (navy)  ·  COMPACT LAYOUT
+   Each one is a full-width band; the content inside is held
+   to 1380px. Sizes you may want to tweak:
+     --orbit-circle  size of the round tablet picture
+     padding-top / padding-bottom  space above and below
 ========================================================= */
 
-.orbit-tablets { margin-top: 100px; }
+.products-showcase .orbit-tablets,
+.products-showcase .orbit-offers {
+  --orbit-pad-x: max(5.5%, calc((100% - 1380px) / 2));
 
-.orbit-header { text-align: center; }
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: var(--orbit-pad-x);
+  padding-right: var(--orbit-pad-x);
+}
+
+/* ---------- Tablets (light, section 4) ---------- */
+
+.products-showcase .orbit-tablets {
+  --orbit-circle: clamp(150px, 15vw, 210px);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 30px 56px;
+  padding-top: 64px;
+  padding-bottom: 68px;
+
+  /* picture + tint come from the SECTION BACKGROUNDS panel at the top */
+  background: var(--bg-layer), #f4f8fb;
+  color: #07182d;
+}
+
+.orbit-header {
+  grid-column: 1 / -1;
+  text-align: center;
+}
 
 .orbit-watermark {
-  font-size: clamp(64px, 13vw, 190px);
-  line-height: 0.9;
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.85;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: #edf1f7;
+  color: rgba(7, 24, 45, 0.07);
   user-select: none;
 }
 
 .orbit-header h3 {
   position: relative;
-  margin: -30px 0 12px;
-  font-size: clamp(40px, 4vw, 56px);
+  margin: -0.34em 0 8px;
+  font-size: clamp(32px, 3.4vw, 44px);
   font-weight: 300;
   color: #07182d;
 }
 
 .orbit-header p {
-  margin-bottom: 8px;
-  font-size: 16px;
+  margin-bottom: 2px;
+  font-size: 15px;
   line-height: 1.6;
   color: #4c5a6e;
 }
 
-.orbit-header .products-view-link { padding: 12px 0; }
-
-.orbit-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 50px;
-  margin-top: 70px;
+.orbit-header .products-view-link {
+  padding: 8px 0;
 }
 
-/* Second row is mirrored: text left, image right */
-.orbit-lte { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-.orbit-lte .orbit-visual { order: 2; }
-.orbit-lte .orbit-copy { text-align: right; }
-.orbit-lte .orbit-copy p { margin-left: auto; }
+/* Each tablet type: picture on the left, text on the right */
+.orbit-row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 0;
+}
 
 .orbit-visual {
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
-  padding: 28px; /* room for the outer ring */
+  padding: 12px; /* room for the outer ring */
 }
 
 .orbit-circle {
-  width: 100%;
-  max-width: 440px;
+  width: var(--orbit-circle);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #dcecff;
-  box-shadow: 0 0 0 28px #f0f7ff;
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.65);
 }
 
 .orbit-lte .orbit-circle {
   background: #e8e2ff;
-  box-shadow: 0 0 0 28px #f5f3ff;
 }
 
 .orbit-circle img {
@@ -3827,18 +4083,25 @@ html {
   transition: transform 0.45s ease;
 }
 
-.orbit-row:hover .orbit-circle img { transform: scale(1.06); }
+.orbit-row:hover .orbit-circle img {
+  transform: scale(1.06);
+}
+
+.orbit-copy {
+  min-width: 0;
+}
 
 .orbit-number {
   display: block;
-  font-size: 90px;
+  font-size: 42px;
   font-weight: 300;
-  line-height: 1.1;
+  line-height: 1;
   color: #fca311;
 }
 
 .orbit-label {
   display: block;
+  margin-top: 6px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -3846,27 +4109,39 @@ html {
 }
 
 .orbit-copy h4 {
-  margin: 10px 0;
-  font-size: clamp(26px, 2.6vw, 34px);
+  margin: 6px 0 8px;
+  font-size: clamp(22px, 2vw, 28px);
   color: #07182d;
 }
 
 .orbit-copy p {
-  max-width: 420px;
-  margin-bottom: 10px;
-  line-height: 1.75;
+  max-width: 380px;
+  margin-bottom: 4px;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: #4c5a6e;
 }
 
 .orbit-copy a {
   display: inline-block;
-  padding: 12px 0;
+  padding: 8px 0;
   font-weight: 700;
   color: #8a5200;
   text-decoration: none;
 }
 
-/* ---------- Other offers ---------- */
+/* ---------- Other offers (navy, section 5) ---------- */
+
+.products-showcase .orbit-offers {
+  padding-top: 56px;
+  padding-bottom: 64px;
+
+  /* picture + tint come from the SECTION BACKGROUNDS panel at the top */
+  background:
+    var(--bg-layer),
+    linear-gradient(160deg, #0a1e38 0%, #07182d 55%, #050f1d 100%);
+  color: #ffffff;
+}
 
 .orbit-offers-heading {
   display: flex;
@@ -3874,52 +4149,118 @@ html {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid #07182d;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
 }
 
-.orbit-offers-heading h3 { font-size: 36px; color: #07182d; }
+.orbit-offers-heading h3 {
+  font-size: clamp(28px, 3vw, 36px);
+  color: #ffffff;
+}
+
+.orbit-offers .products-view-link {
+  color: #ffffff;
+}
 
 .orbit-offers-intro {
-  padding: 16px 0 4px;
+  padding: 12px 0 20px;
   font-size: 15px;
-  color: #4c5a6e;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Three compact cards in one row */
+.orbit-offer-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .orbit-offer {
   display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
   align-items: center;
-  gap: 28px;
-  padding: 18px 0;
-  border-bottom: 1px solid #dbe2ec;
-  transition: background 0.25s ease;
+  gap: 2px 16px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.orbit-offer:hover { background: #f4f7fb; }
+.orbit-offer:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(252, 163, 17, 0.6);
+  transform: translateY(-3px);
+}
 
-.orbit-offer img { width: 70px; height: 70px; object-fit: contain; }
-.orbit-offer h4 { font-size: 22px; color: #07182d; }
-.orbit-offer p { font-size: 14px; line-height: 1.55; color: #4c5a6e; }
+.orbit-offer img {
+  grid-row: span 2;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.orbit-offer h4 {
+  align-self: end;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.orbit-offer p {
+  align-self: start;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
 
 /* ---------- Tablet and phone ---------- */
 
-@media (max-width: 800px) {
-  .orbit-tablets { margin-top: 70px; }
+@media (max-width: 900px) {
+  .products-showcase .orbit-tablets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-top: 52px;
+    padding-bottom: 54px;
+  }
 
-  .orbit-header h3 { margin-top: -18px; }
+  .products-showcase .orbit-offers {
+    padding-top: 46px;
+    padding-bottom: 52px;
+  }
 
-  .orbit-row,
-  .orbit-lte { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .orbit-offer-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
 
-  .orbit-lte .orbit-visual { order: 0; }
+@media (max-width: 560px) {
+  .products-showcase .orbit-tablets {
+    --orbit-circle: 130px;
+  }
 
-  .orbit-copy,
-  .orbit-lte .orbit-copy { text-align: center; }
+  .orbit-row {
+    gap: 14px;
+  }
 
-  .orbit-copy p,
-  .orbit-lte .orbit-copy p { margin-left: auto; margin-right: auto; }
+  .orbit-number {
+    font-size: 34px;
+  }
 
-  .orbit-offer { grid-template-columns: 70px minmax(0, 1fr); gap: 4px 18px; }
-  .orbit-offer img { grid-row: span 2; }
+  .orbit-copy p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-offer,
+  .orbit-circle img {
+    transition: none;
+  }
 }
