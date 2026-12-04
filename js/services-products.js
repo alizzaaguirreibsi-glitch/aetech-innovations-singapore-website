@@ -1,59 +1,50 @@
 document.addEventListener("DOMContentLoaded", function () {
   /* =====================================================
-       HERO VIDEO PREVIEW — scroll to video & autoplay
+       HERO VIDEO — video card / "Watch video" opens a lightbox
+       (video path: ../assets/robot-dog-demo.mp4, set in the HTML)
     ====================================================== */
 
-  const heroPreview = document.getElementById("hero-video-preview");
+  const heroModal = document.getElementById("hero-video-modal");
+  const heroPlayer = document.getElementById("hero-video-modal-player");
+  const heroOpeners = document.querySelectorAll("[data-open-hero-video]");
+  let heroLastFocus = null;
 
-  if (heroPreview) {
-    function activateHeroVideo() {
-      // Target: the first custom-video-player section in the page
-      const targetSection = document.getElementById("featured-product");
-      const targetVideo = targetSection
-        ? targetSection.querySelector(".custom-video")
-        : null;
+  function openHeroVideo() {
+    if (!heroModal || !heroPlayer) return;
+    heroLastFocus = document.activeElement;
+    heroModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    heroPlayer.play().catch(function () {});
+    const closeBtn = heroModal.querySelector(".hero-video-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
 
-      if (targetSection) {
-        // Scroll to the section smoothly
-        targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  function closeHeroVideo() {
+    if (!heroModal || !heroPlayer) return;
+    heroPlayer.pause();
+    heroModal.hidden = true;
+    document.body.style.overflow = "";
+    if (heroLastFocus) heroLastFocus.focus();
+  }
 
-        // After scroll settles, play the video and trigger the play-pause button UI
-        setTimeout(function () {
-          if (targetVideo && targetVideo.paused) {
-            targetVideo.muted = false; // unmute for intentional play
-
-            const playPauseBtn = targetSection.querySelector(".play-pause");
-
-            targetVideo.play().then(function () {
-              if (playPauseBtn) {
-                // Sync the button icon state
-                playPauseBtn.classList.remove("paused");
-                playPauseBtn.setAttribute("aria-label", "Pause video");
-
-                const icon = playPauseBtn.querySelector(".play-icon");
-                const pauseIcon = playPauseBtn.querySelector(".pause-icon");
-
-                if (icon) icon.style.display = "none";
-                if (pauseIcon) pauseIcon.style.display = "";
-              }
-            }).catch(function () {
-              // Autoplay blocked — keep muted and try again
-              targetVideo.muted = true;
-              targetVideo.play().catch(function () {});
-            });
-          }
-        }, 700);
-      }
-    }
-
-    heroPreview.addEventListener("click", activateHeroVideo);
-
-    // Keyboard: Enter or Space
-    heroPreview.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
+  heroOpeners.forEach(function (el) {
+    el.addEventListener("click", openHeroVideo);
+    el.addEventListener("keydown", function (e) {
+      if (el.tagName !== "BUTTON" && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
-        activateHeroVideo();
+        openHeroVideo();
       }
+    });
+  });
+
+  if (heroModal) {
+    heroModal
+      .querySelectorAll("[data-close-hero-video]")
+      .forEach(function (el) {
+        el.addEventListener("click", closeHeroVideo);
+      });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !heroModal.hidden) closeHeroVideo();
     });
   }
 

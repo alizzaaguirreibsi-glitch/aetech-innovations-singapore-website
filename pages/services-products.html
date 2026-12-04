@@ -36,45 +36,204 @@
         <div class="services-hero-overlay"></div>
 
         <!-- Fading company name watermark -->
-        <div class="services-hero-wordmark" aria-hidden="true">AETECH</div>
+        <div class="services-hero-wordmark" aria-hidden="true">BANTAI</div>
 
-        <div class="services-hero-content">
-          <div class="services-hero-label">OUR SERVICES</div>
+        <div class="services-hero-inner">
+          <!-- LEFT: headline + calls to action -->
+          <div class="services-hero-content">
+            <div class="services-hero-label">OUR PRODUCTS</div>
 
-          <h1>
-            Building smarter
-            <span>communities.</span>
-          </h1>
+            <h1>
+              Intelligent machines
+              <span>built for people.</span>
+            </h1>
 
-          <p>
-            We combine technology, strategy, and innovation to help
-            organizations create smarter, more connected, and future-ready
-            communities.
-          </p>
+            <p>
+              We combine technology, strategy, and innovation to help
+              organizations create smarter, more connected, and future-ready
+              communities.
+            </p>
 
-          <a href="#what-we-do" class="services-hero-cta">
-            Explore Our Services
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
+            <div class="services-hero-actions">
+              <a href="#featured-product" class="services-hero-cta">
+                Explore Our Products
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8H13M13 8L9 4M13 8L9 12"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
 
-        <!-- Bottom-right video preview thumbnail -->
-        <div class="services-hero-video-preview" id="hero-video-preview" role="button" tabindex="0" aria-label="Watch AETECH intro video">
-          <div class="hero-video-thumb">
-            <img src="../assets/new-product-cover.png" alt="AETECH video preview" onerror="this.style.display='none'; this.parentElement.classList.add('no-thumb');" />
-            <div class="hero-video-thumb-overlay"></div>
+              <button
+                type="button"
+                class="services-hero-watch"
+                data-open-hero-video
+              >
+                <span class="services-hero-watch-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+                    <path d="M6 4L14 9L6 14V4Z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span>Watch<br />Video</span>
+              </button>
+            </div>
           </div>
-          <div class="hero-video-preview-play">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M6 4L14 9L6 14V4Z" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="hero-video-preview-label">
-            <span class="hero-video-dot"></span>
-            <span>Watch the Story</span>
-          </div>
+
+          <!-- RIGHT: robot dog spec cards + video card -->
+          <aside class="services-hero-side" aria-label="Robot Dog highlights">
+            <ul class="hero-feature-cards">
+              <li class="hero-feature-card">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 14l4-4" />
+                  <path d="M3.3 17a9 9 0 1 1 17.4 0" />
+                </svg>
+                <strong>2.5 m/s</strong>
+                <span>Top speed</span>
+              </li>
+              <li class="hero-feature-card">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8h12l2 12H4L6 8z" />
+                  <path d="M9 8a3 3 0 0 1 6 0" />
+                </svg>
+                <strong>7 kg</strong>
+                <span>Load capacity</span>
+              </li>
+              <li class="hero-feature-card">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h16" />
+                  <path d="M4 20L18 8" />
+                  <path d="M10 20a6 6 0 0 0-2-4.5" />
+                </svg>
+                <strong>30&deg;</strong>
+                <span>Max slope</span>
+              </li>
+              <li class="hero-feature-card">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"
+                  />
+                </svg>
+                <strong>12</strong>
+                <span>Joint motors</span>
+              </li>
+            </ul>
+
+            <!-- Video card (Smart Pole cover; click plays new-product.mp4) -->
+            <div
+              class="hero-video-card"
+              id="hero-video-preview"
+              role="button"
+              tabindex="0"
+              aria-label="Watch the Smart Pole video"
+              data-open-hero-video
+            >
+              <img
+                class="hero-video-card-media"
+                src="../assets/new-product-cover.png"
+                alt=""
+                onerror="this.style.display = 'none'"
+              />
+              <div class="hero-video-card-shade"></div>
+              <span class="hero-video-card-text">Meet the<br />Smart Pole</span>
+              <span class="hero-video-card-play" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M6 4L14 9L6 14V4Z" fill="currentColor" />
+                </svg>
+              </span>
+            </div>
+          </aside>
+
+          <!-- Product thumbnails: jump to the product's section below -->
+          <nav class="hero-product-nav" aria-label="Jump to a product">
+            <a href="#featured-product" class="hero-product-thumb">
+              <img
+                src="../assets/new-product-cover.png"
+                alt=""
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+              <span>Smart Pole</span>
+            </a>
+            <a href="#robotics" class="hero-product-thumb">
+              <img
+                src="https://static.wixstatic.com/media/414e3f_21139b5f96e447eb90c11fae03c68528~mv2.png/v1/fill/w_819,h_583,fp_0.50_0.44,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Aetech%20Robot%20Dog%20Go2%20Brochure.png"
+                alt=""
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+              <span>Robot Dog</span>
+            </a>
+            <a href="#tablets" class="hero-product-thumb">
+              <img
+                src="../assets/wifi.png"
+                alt=""
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+              <span>Tablets</span>
+            </a>
+            <a href="#other-offers" class="hero-product-thumb">
+              <img
+                src="../assets/other-product1.avif"
+                alt=""
+                loading="lazy"
+                onerror="this.style.display = 'none'"
+              />
+              <span>Other Offers</span>
+            </a>
+          </nav>
         </div>
 
         <div class="services-scroll">
@@ -84,260 +243,40 @@
         </div>
       </section>
 
-      <!-- =====================================================
-             WHAT WE DO
-        ====================================================== -->
-
-      <section class="what-we-do" id="what-we-do">
-        <div class="what-we-do-header">
-          <div class="what-we-do-header-top">
-            <div class="what-we-do-label">
-              <span>WHAT WE DO</span>
-              <i></i>
-            </div>
-          </div>
-
-          <h2>
-            Turning ideas into
-            <span>real-world impact.</span>
-          </h2>
-
-          <p>
-            AETECH Innovations is a forward-thinking technology consulting firm
-            dedicated to shaping smart, data-driven communities. By merging AI,
-            technology, and strategic expertise, we help schools, cities, and
-            enterprises unlock their full potential. Our mission is to create
-            lasting impact through intelligent solutions designed for real-world
-            transformation.
-          </p>
-        </div>
-
-        <!-- SERVICE SHOWCASE: click an image to make it the large one -->
-
-        <div class="service-showcase" id="service-showcase">
-          <!-- Images (left) -->
-          <div
-            class="service-stage"
-            role="tablist"
-            aria-label="Our services"
-            aria-orientation="vertical"
+      <!-- Hero video lightbox -->
+      <div class="hero-video-modal" id="hero-video-modal" hidden>
+        <div class="hero-video-modal-backdrop" data-close-hero-video></div>
+        <div
+          class="hero-video-modal-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Smart Pole video"
+        >
+          <button
+            type="button"
+            class="hero-video-modal-close"
+            aria-label="Close video"
+            data-close-hero-video
           >
-            <button
-              type="button"
-              class="service-thumb"
-              id="service-tab-1"
-              role="tab"
-              aria-selected="true"
-              aria-controls="service-panel-1"
-              data-index="0"
-            >
-              <img
-                src="../assets/smart-city.avif"
-                alt="Smart city skyline"
-                loading="lazy"
-              />
-              <span class="service-thumb-number">01</span>
-              <span class="service-thumb-caption">Smart Cities</span>
-            </button>
-
-            <button
-              type="button"
-              class="service-thumb"
-              id="service-tab-2"
-              role="tab"
-              aria-selected="false"
-              aria-controls="service-panel-2"
-              tabindex="-1"
-              data-index="1"
-            >
-              <img
-                src="../assets/ai-for-educ.avif"
-                alt="Students learning with AI in the classroom"
-                loading="lazy"
-              />
-              <span class="service-thumb-number">02</span>
-              <span class="service-thumb-caption">Education</span>
-            </button>
-
-            <button
-              type="button"
-              class="service-thumb"
-              id="service-tab-3"
-              role="tab"
-              aria-selected="false"
-              aria-controls="service-panel-3"
-              tabindex="-1"
-              data-index="2"
-            >
-              <img
-                src="../assets/digital-transfo.avif"
-                alt="Digital transformation for organizations"
-                loading="lazy"
-              />
-              <span class="service-thumb-number">03</span>
-              <span class="service-thumb-caption">Technology</span>
-            </button>
-          </div>
-
-          <!-- Description (right) -->
-          <div class="service-details">
-            <article
-              class="service-detail is-active"
-              id="service-panel-1"
-              role="tabpanel"
-              aria-labelledby="service-tab-1"
-            >
-              <span class="service-detail-count">01 / 03</span>
-              <span class="service-detail-category">SMART CITIES</span>
-              <div class="card-orange-line"></div>
-              <h3>Smart City Strategy &amp; Urban Innovation Consulting</h3>
-              <p>
-                We help local governments and urban developers imagine smarter
-                cities — and make them real. From traffic flow to energy
-                management and data-driven decision-making, our advisory
-                services lay the foundation for cities that are efficient,
-                sustainable, and built for the future.
-              </p>
-            </article>
-
-            <article
-              class="service-detail"
-              id="service-panel-2"
-              role="tabpanel"
-              aria-labelledby="service-tab-2"
-            >
-              <span class="service-detail-count">02 / 03</span>
-              <span class="service-detail-category">EDUCATION</span>
-              <div class="card-orange-line"></div>
-              <h3>
-                AI for Education: Curriculum Design, Digital Literacy, and
-                Teacher Enablement
-              </h3>
-              <p>
-                We equip educators with the knowledge, tools, and confidence to
-                bring AI into the classroom. Through immersive workshops and
-                custom curriculum support, we prepare schools to embrace
-                innovation in ways that are ethical, practical, and
-                student-centered.
-              </p>
-            </article>
-
-            <article
-              class="service-detail"
-              id="service-panel-3"
-              role="tabpanel"
-              aria-labelledby="service-tab-3"
-            >
-              <span class="service-detail-count">03 / 03</span>
-              <span class="service-detail-category">TECHNOLOGY</span>
-              <div class="card-orange-line"></div>
-              <h3>
-                Digital Transformation for governments, schools, and
-                enterprises
-              </h3>
-              <p>
-                Digital transformation isn’t just about tools — it’s about
-                strategy. At AETECH Innovations, we help organizations modernize
-                their operations, transition to cloud-based systems, and adopt
-                change that sticks. Our solutions are built with purpose, not
-                pressure.
-              </p>
-            </article>
-          </div>
+            &times;
+          </button>
+          <video
+            id="hero-video-modal-player"
+            controls
+            playsinline
+            preload="none"
+            poster="../assets/new-product-cover.png"
+          >
+            <source src="../assets/new-product.mp4" type="video/mp4" />
+          </video>
         </div>
-      </section>
+      </div>
 
       <!-- =====================================================
-             PRODUCTS SHOWCASE
+             PRODUCTS SHOWCASE (Smart Pole, Robotics, Tablets, Other Offers)
         ====================================================== -->
 
       <section class="products-showcase" id="products">
-        <!-- =================================================
-                 PRODUCTS INTRO
-            ================================================== -->
-
-        <div class="products-hero">
-          <div class="products-hero-copy">
-            <div class="products-eyebrow">
-              <span>OUR PRODUCTS</span>
-              <i></i>
-            </div>
-
-            <h2>
-              Where Innovation
-              <span>Meets Purpose.</span>
-            </h2>
-
-            <p>
-              Discover technology designed to make communities, organizations,
-              and everyday operations smarter, safer, and more connected.
-            </p>
-
-            <div class="products-highlights">
-              <div class="product-highlight">
-                <span class="highlight-icon"> ✦ </span>
-
-                <div>
-                  <strong>Smart Technology</strong>
-                  <small>Built for real-world use</small>
-                </div>
-              </div>
-
-              <div class="product-highlight">
-                <span class="highlight-icon"> ⌁ </span>
-
-                <div>
-                  <strong>Reliable Performance</strong>
-                  <small> Designed for demanding environments </small>
-                </div>
-              </div>
-
-              <div class="product-highlight">
-                <span class="highlight-icon"> ◌ </span>
-
-                <div>
-                  <strong>Future Ready</strong>
-                  <small> Innovation with practical purpose </small>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- HUMANOID ROBOT VIDEO -->
-
-          <div class="products-hero-video">
-            <div class="products-video-frame">
-              <video
-                class="products-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="AETECH humanoid robot demonstration"
-              >
-                <source src="../assets/human-robot.mp4" type="video/mp4" />
-
-                Your browser does not support HTML5 video.
-              </video>
-
-              <div class="products-video-overlay"></div>
-
-              <div class="products-video-label">
-                <span class="video-live-dot"></span>
-
-                INNOVATION IN MOTION
-              </div>
-
-              <div class="products-video-caption">
-                <strong> Engineering tomorrow. </strong>
-
-                <span> Intelligent machines built for people. </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <!-- =================================================
                 FEATURED NEW PRODUCT
             ================================================== -->
@@ -480,145 +419,10 @@
         </section>
 
         <!-- =================================================
-                EDUCATION VIDEO
-            ================================================== -->
-
-        <section class="education-video-section" id="education">
-          <div class="education-video-container">
-            <div class="education-video-label">
-              EDUCATION &amp; TRAINING
-              <span></span>
-            </div>
-
-            <h2>
-              Empowering
-              <span>Educators.</span>
-              <br />
-              Inspiring Futures.
-            </h2>
-
-            <div class="education-video-content">
-              <!-- LEFT: EDUCATION VIDEO -->
-              <div class="education-video custom-video-player">
-                <video
-                  class="custom-video"
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="../assets/education.jpg"
-                  aria-label="AETECH education and training video"
-                >
-                  <source src="../assets/education.mp4" type="video/mp4" />
-
-                  Your browser does not support HTML5 video.
-                </video>
-
-                <!-- VIDEO GRADIENT -->
-                <div class="education-video-overlay"></div>
-
-                <!-- CUSTOM VIDEO CONTROLS -->
-                <div class="custom-video-controls">
-                  <button
-                    type="button"
-                    class="video-control-btn skip-backward"
-                    aria-label="Go back 10 seconds"
-                    title="Back 10 seconds"
-                  >
-                    ↶
-                    <span>10</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="video-control-btn play-pause"
-                    aria-label="Play video"
-                    title="Play / Pause"
-                  >
-                    ▶
-                  </button>
-
-                  <button
-                    type="button"
-                    class="video-control-btn skip-forward"
-                    aria-label="Go forward 10 seconds"
-                    title="Forward 10 seconds"
-                  >
-                    ↷
-                    <span>10</span>
-                  </button>
-
-                  <div class="video-progress-container">
-                    <input
-                      type="range"
-                      class="video-progress"
-                      min="0"
-                      max="100"
-                      value="0"
-                      step="0.1"
-                      aria-label="Video progress"
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    class="video-control-btn mute-toggle"
-                    aria-label="Unmute video"
-                    title="Mute / Unmute"
-                  >
-                    🔇
-                  </button>
-
-                  <button
-                    type="button"
-                    class="video-control-btn fullscreen-toggle"
-                    aria-label="Enter fullscreen"
-                    title="Fullscreen"
-                  >
-                    ⛶
-                  </button>
-                </div>
-
-                <!-- VIDEO CAPTION -->
-                <div class="education-video-caption">
-                  <strong>Technology that empowers learning.</strong>
-
-                  <span>Discover our education solutions.</span>
-                </div>
-              </div>
-
-              <!-- RIGHT: EDUCATION INFORMATION -->
-              <div class="education-video-text">
-                <span class="education-video-number"> 02 / EDUCATION </span>
-
-                <h3>Transforming Education Through Technology</h3>
-
-                <p>
-                  AETECH Innovations helps educators and institutions embrace
-                  technology through practical, intelligent, and future-ready
-                  solutions.
-                </p>
-
-                <p>
-                  From AI-powered training to innovative educational
-                  technologies, we help create learning environments prepared
-                  for tomorrow.
-                </p>
-
-                <a href="contact.html" class="education-video-link">
-                  Learn more about our education solutions
-                  <span>→</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- =================================================
                  ROBOTICS
             ================================================== -->
 
         <section class="robotics-section" id="robotics">
-          <div class="robotics-bg-text" aria-hidden="true">ROBOTICS</div>
           <div class="robotics-section-inner">
             <div class="product-section-heading">
               <div>
@@ -908,6 +712,301 @@
             </article>
           </div>
         </section>
+      </section>
+
+      <!-- =====================================================
+             WHAT WE DO
+        ====================================================== -->
+
+      <section class="what-we-do" id="what-we-do">
+        <div class="what-we-do-header">
+          <div class="what-we-do-header-top">
+            <div class="what-we-do-label">
+              <span>WHAT WE DO</span>
+              <i></i>
+            </div>
+          </div>
+
+          <h2>
+            Turning ideas into
+            <span>real-world impact.</span>
+          </h2>
+
+          <p>
+            AETECH Innovations is a forward-thinking technology consulting firm
+            dedicated to shaping smart, data-driven communities. By merging AI,
+            technology, and strategic expertise, we help schools, cities, and
+            enterprises unlock their full potential. Our mission is to create
+            lasting impact through intelligent solutions designed for real-world
+            transformation.
+          </p>
+        </div>
+
+        <!-- SERVICE SHOWCASE: click an image to make it the large one -->
+
+        <div class="service-showcase" id="service-showcase">
+          <!-- Images (left) -->
+          <div
+            class="service-stage"
+            role="tablist"
+            aria-label="Our services"
+            aria-orientation="vertical"
+          >
+            <button
+              type="button"
+              class="service-thumb"
+              id="service-tab-1"
+              role="tab"
+              aria-selected="true"
+              aria-controls="service-panel-1"
+              data-index="0"
+            >
+              <img
+                src="../assets/smart-city.avif"
+                alt="Smart city skyline"
+                loading="lazy"
+              />
+              <span class="service-thumb-number">01</span>
+              <span class="service-thumb-caption">Smart Cities</span>
+            </button>
+
+            <button
+              type="button"
+              class="service-thumb"
+              id="service-tab-2"
+              role="tab"
+              aria-selected="false"
+              aria-controls="service-panel-2"
+              tabindex="-1"
+              data-index="1"
+            >
+              <img
+                src="../assets/ai-for-educ.avif"
+                alt="Students learning with AI in the classroom"
+                loading="lazy"
+              />
+              <span class="service-thumb-number">02</span>
+              <span class="service-thumb-caption">Education</span>
+            </button>
+
+            <button
+              type="button"
+              class="service-thumb"
+              id="service-tab-3"
+              role="tab"
+              aria-selected="false"
+              aria-controls="service-panel-3"
+              tabindex="-1"
+              data-index="2"
+            >
+              <img
+                src="../assets/digital-transfo.avif"
+                alt="Digital transformation for organizations"
+                loading="lazy"
+              />
+              <span class="service-thumb-number">03</span>
+              <span class="service-thumb-caption">Technology</span>
+            </button>
+          </div>
+
+          <!-- Description (right) -->
+          <div class="service-details">
+            <article
+              class="service-detail is-active"
+              id="service-panel-1"
+              role="tabpanel"
+              aria-labelledby="service-tab-1"
+            >
+              <span class="service-detail-count">01 / 03</span>
+              <span class="service-detail-category">SMART CITIES</span>
+              <div class="card-orange-line"></div>
+              <h3>Smart City Strategy &amp; Urban Innovation Consulting</h3>
+              <p>
+                We help local governments and urban developers imagine smarter
+                cities — and make them real. From traffic flow to energy
+                management and data-driven decision-making, our advisory
+                services lay the foundation for cities that are efficient,
+                sustainable, and built for the future.
+              </p>
+            </article>
+
+            <article
+              class="service-detail"
+              id="service-panel-2"
+              role="tabpanel"
+              aria-labelledby="service-tab-2"
+            >
+              <span class="service-detail-count">02 / 03</span>
+              <span class="service-detail-category">EDUCATION</span>
+              <div class="card-orange-line"></div>
+              <h3>
+                AI for Education: Curriculum Design, Digital Literacy, and
+                Teacher Enablement
+              </h3>
+              <p>
+                We equip educators with the knowledge, tools, and confidence to
+                bring AI into the classroom. Through immersive workshops and
+                custom curriculum support, we prepare schools to embrace
+                innovation in ways that are ethical, practical, and
+                student-centered.
+              </p>
+            </article>
+
+            <article
+              class="service-detail"
+              id="service-panel-3"
+              role="tabpanel"
+              aria-labelledby="service-tab-3"
+            >
+              <span class="service-detail-count">03 / 03</span>
+              <span class="service-detail-category">TECHNOLOGY</span>
+              <div class="card-orange-line"></div>
+              <h3>
+                Digital Transformation for governments, schools, and enterprises
+              </h3>
+              <p>
+                Digital transformation isn’t just about tools — it’s about
+                strategy. At AETECH Innovations, we help organizations modernize
+                their operations, transition to cloud-based systems, and adopt
+                change that sticks. Our solutions are built with purpose, not
+                pressure.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+              EDUCATION VIDEO
+          ================================================== -->
+
+      <section class="education-video-section" id="education">
+        <div class="education-video-container">
+          <div class="education-video-label">
+            EDUCATION &amp; TRAINING
+            <span></span>
+          </div>
+
+          <h2>
+            Empowering
+            <span>Educators.</span>
+            <br />
+            Inspiring Futures.
+          </h2>
+
+          <div class="education-video-content">
+            <!-- LEFT: EDUCATION VIDEO -->
+            <div class="education-video custom-video-player">
+              <video
+                class="custom-video"
+                muted
+                playsinline
+                preload="metadata"
+                poster="../assets/education.jpg"
+                aria-label="AETECH education and training video"
+              >
+                <source src="../assets/education.mp4" type="video/mp4" />
+
+                Your browser does not support HTML5 video.
+              </video>
+
+              <!-- VIDEO GRADIENT -->
+              <div class="education-video-overlay"></div>
+
+              <!-- CUSTOM VIDEO CONTROLS -->
+              <div class="custom-video-controls">
+                <button
+                  type="button"
+                  class="video-control-btn skip-backward"
+                  aria-label="Go back 10 seconds"
+                  title="Back 10 seconds"
+                >
+                  ↶
+                  <span>10</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="video-control-btn play-pause"
+                  aria-label="Play video"
+                  title="Play / Pause"
+                >
+                  ▶
+                </button>
+
+                <button
+                  type="button"
+                  class="video-control-btn skip-forward"
+                  aria-label="Go forward 10 seconds"
+                  title="Forward 10 seconds"
+                >
+                  ↷
+                  <span>10</span>
+                </button>
+
+                <div class="video-progress-container">
+                  <input
+                    type="range"
+                    class="video-progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Video progress"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  class="video-control-btn mute-toggle"
+                  aria-label="Unmute video"
+                  title="Mute / Unmute"
+                >
+                  🔇
+                </button>
+
+                <button
+                  type="button"
+                  class="video-control-btn fullscreen-toggle"
+                  aria-label="Enter fullscreen"
+                  title="Fullscreen"
+                >
+                  ⛶
+                </button>
+              </div>
+
+              <!-- VIDEO CAPTION -->
+              <div class="education-video-caption">
+                <strong>Technology that empowers learning.</strong>
+
+                <span>Discover our education solutions.</span>
+              </div>
+            </div>
+
+            <!-- RIGHT: EDUCATION INFORMATION -->
+            <div class="education-video-text">
+              <span class="education-video-number"> 02 / EDUCATION </span>
+
+              <h3>Transforming Education Through Technology</h3>
+
+              <p>
+                AETECH Innovations helps educators and institutions embrace
+                technology through practical, intelligent, and future-ready
+                solutions.
+              </p>
+
+              <p>
+                From AI-powered training to innovative educational technologies,
+                we help create learning environments prepared for tomorrow.
+              </p>
+
+              <a href="contact.html" class="education-video-link">
+                Learn more about our education solutions
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <div data-include="footer"></div>

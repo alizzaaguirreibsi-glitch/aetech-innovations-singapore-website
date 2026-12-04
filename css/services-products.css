@@ -40,7 +40,7 @@ select {
 }
 
 /* =========================================================
-   03. SERVICES HERO
+   03. SERVICES HERO  (robot dog background layout)
 ========================================================= */
 
 /*
@@ -51,70 +51,77 @@ select {
  */
 .services-hero {
   /* ── Section height ── */
-  --hero-height:            720px;   /* fixed min height */
-  --hero-min-height:        90vh;    /* grows on tall screens */
+  --hero-height: 100vh;
+  --hero-min-height: 640px;
 
-  /* ── Content horizontal padding ── */
-  --hero-padding-x:         70px;    /* left/right inset of text block */
+  /* ── Horizontal inset of the whole hero content ── */
+  --hero-padding-x: 70px;
 
-  /* ── Content vertical offset ── */
-  /* Positive = push DOWN, negative = push UP */
-  --hero-content-offset-y:  90px;
+  /* ── Space reserved for the topbar (top) and thumbnails (bottom) ── */
+  --hero-top-space: 90px;
+  --hero-bottom-space: 90px;
 
   /* ── Heading ── */
-  --hero-h1-size-min:       38px;    /* smallest (mobile) */
-  --hero-h1-size-fluid:     4.5vw;   /* scales with viewport width */
-  --hero-h1-size-max:       68px;    /* largest (desktop) */
-  --hero-h1-max-width:      750px;   /* wrapping width */
-  --hero-h1-line-height:    1.08;
-  --hero-h1-letter-spacing: -2px;
-  --hero-h1-weight:         300;
+  --hero-h1-size-min: 32px;
+  --hero-h1-size-fluid: 3vw;
+  --hero-h1-size-max: 54px;
+  --hero-h1-max-width: 520px;
+  --hero-h1-line-height: 1.1;
+  --hero-h1-letter-spacing: -1.5px;
+  --hero-h1-weight: 300;
 
   /* ── Paragraph ── */
-  --hero-p-size:            17px;
-  --hero-p-max-width:       620px;
-  --hero-p-gap-top:         32px;    /* space above paragraph */
-  --hero-p-line-height:     1.75;
+  --hero-p-size: 16px;
+  --hero-p-max-width: clamp(300px, 30vw, 460px);
+  --hero-p-gap-top: 24px;
+  --hero-p-line-height: 1.75;
 
   /* ── Label (OUR SERVICES) ── */
-  --hero-label-size:        13px;
-  --hero-label-spacing:     4px;     /* letter-spacing */
-  --hero-label-gap-bottom:  24px;    /* space below label */
-  --hero-label-line:        none;    /* "none" hides the line, "block" shows it */
+  --hero-label-size: 13px;
+  --hero-label-spacing: 4px;
+  --hero-label-gap-bottom: 22px;
+  --hero-label-line: none;
 
   /* ── CTA button ── */
-  --hero-cta-gap-top:       40px;    /* space above button */
-  --hero-cta-padding:       14px 28px;
-  --hero-cta-font-size:     13px;
-  --hero-cta-radius:        2px;
+  --hero-cta-gap-top: 36px;
+  --hero-cta-padding: 14px 26px;
+  --hero-cta-font-size: 13px;
+  --hero-cta-radius: 2px;
 
-  /* ── Wordmark (fading AETECH) ── */
-  --hero-wm-size-min:       100px;
-  --hero-wm-size-fluid:     18vw;
-  --hero-wm-size-max:       240px;
-  --hero-wm-top:            20px;     /* vertical start position */
-  --hero-wm-opacity-top:    0.11;    /* fade start (top of text) */
-  --hero-wm-opacity-mid:    0.04;    /* fade midpoint */
-  /* tip: raise both values to make wordmark MORE visible */
+  /* ── Right column (feature cards + video card) ── */
+  --hero-side-width: clamp(250px, 22vw, 340px);
+  --hero-card-radius: 14px;
+  --hero-video-card-height: 150px;
 
-  /* ── Video preview (bottom-right corner) ── */
-  --hero-preview-right:     72px;
-  --hero-preview-bottom:    85px;
-  --hero-preview-label-display: none;
-  --hero-thumb-width:       160px;
-  --hero-thumb-height:      108px;
-  --hero-thumb-radius:      10px;
-  --hero-play-size:         32px;
+  /* ── Product thumbnails (under the buttons) ── */
+  --hero-thumb-width: 104px;
+  --hero-thumb-height: 72px;
+  --hero-thumb-radius: 10px;
+
+  /* ── Wordmark (fading BANTAI) ── */
+  --hero-wm-size-min: 70px;
+  --hero-wm-size-fluid: 15vw;
+  --hero-wm-size-max: 280px;
+  --hero-wm-top: 40px;
+  --hero-wm-opacity-top: 0.1;
+  --hero-wm-opacity-mid: 0.035;
 
   /* ── Scroll indicator ── */
-  --hero-scroll-right:      70px;
-  --hero-scroll-bottom:     35px;
+  --hero-scroll-right: 70px;
+  --hero-scroll-bottom: 35px;
 
-  /* ── Colors (inherits from site palette; change here if needed) ── */
-  --hero-accent:            #fca311;
-  --hero-bg-dark:           #07182d;
-  --hero-text:              #ffffff;
-  --hero-subtext:           #d1dae6;
+  /* ── Side tint: darkness behind the text and cards (0 = none, 1 = solid black) ── */
+  --hero-tint: 0.9;
+
+  /* ── Push contents down (px). Different values create a stepped look ── */
+  --hero-left-offset-y: 80px; /* text, buttons, thumbnails */
+  --hero-right-offset-y: 60px; /* spec cards + video card */
+
+  /* ── Colors ── */
+  --hero-accent: #fca311;
+  --hero-bg-dark: #0a0b0e;
+  --hero-text: #ffffff;
+  --hero-subtext: #d1dae6;
 
   /* ── DO NOT EDIT BELOW THIS LINE ── */
   position: relative;
@@ -123,60 +130,80 @@ select {
   min-height: var(--hero-min-height);
   overflow: hidden;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   background: var(--hero-bg-dark);
 }
 
-/* Background image */
+/* Background image: the robot dog */
 
 .services-hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url("../assets/bg8.jpg");
-  background-size: cover;
-  background-position: center center;
+  background-image: url("../assets/bantai.jpg");
+  background-size: cover; /* full image, edge to edge */
+  background-position: center 10%;
   background-repeat: no-repeat;
-  transform: scale(1.02);
   z-index: 0;
 }
 
-/* Hero overlay */
+/* Neutral black tint on the left and right edges (set --hero-tint above) */
 
 .services-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(4, 16, 32, 0.94) 0%,
-    rgba(5, 20, 39, 0.82) 35%,
-    rgba(5, 20, 39, 0.48) 65%,
-    rgba(5, 20, 39, 0.68) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.45) 0%,
+      transparent 18%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.5) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, var(--hero-tint)) 0%,
+      rgba(0, 0, 0, calc(var(--hero-tint) * 0.6)) 26%,
+      transparent 46%,
+      transparent 60%,
+      rgba(0, 0, 0, calc(var(--hero-tint) * 0.75)) 100%
+    );
   z-index: 1;
 }
 
-.services-hero-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 24, 45, 0.15) 0%,
-    transparent 65%,
-    rgba(7, 24, 45, 0.9) 100%
-  );
-}
+/* Layout: text | (dog) | side column */
 
-/* Hero content */
-
-.services-hero-content {
+.services-hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 0 var(--hero-padding-x);
-  transform: translateY(var(--hero-content-offset-y));
+  padding: var(--hero-top-space) var(--hero-padding-x) var(--hero-bottom-space);
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr) var(--hero-side-width);
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 44px;
+}
+
+.services-hero-content {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.services-hero-content,
+.hero-product-nav {
+  transform: translateY(var(--hero-left-offset-y));
+}
+
+.services-hero-side {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(var(--hero-right-offset-y));
 }
 
 /* Hero label */
@@ -184,7 +211,6 @@ select {
 .services-hero-label {
   display: inline-flex;
   align-items: center;
-  gap: 0;
   margin-bottom: var(--hero-label-gap-bottom);
   color: var(--hero-accent);
   font-size: var(--hero-label-size);
@@ -223,7 +249,7 @@ select {
 
 /* Hero paragraph */
 
-.services-hero p {
+.services-hero-content p {
   max-width: var(--hero-p-max-width);
   margin-top: var(--hero-p-gap-top);
   color: var(--hero-subtext);
@@ -231,7 +257,7 @@ select {
   line-height: var(--hero-p-line-height);
 }
 
-/* ── Hero wordmark (fading AETECH behind content) ── */
+/* Wordmark */
 
 .services-hero-wordmark {
   position: absolute;
@@ -253,7 +279,7 @@ select {
     180deg,
     rgba(255, 255, 255, var(--hero-wm-opacity-top)) 0%,
     rgba(255, 255, 255, var(--hero-wm-opacity-mid)) 50%,
-    rgba(255, 255, 255, 0.00) 100%
+    rgba(255, 255, 255, 0) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -262,13 +288,20 @@ select {
   line-height: 1;
 }
 
-/* ── Hero CTA button ── */
+/* ── Actions: CTA + Watch video ── */
+
+.services-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: var(--hero-cta-gap-top);
+}
 
 .services-hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: var(--hero-cta-gap-top);
   padding: var(--hero-cta-padding);
   border: 1.5px solid rgba(252, 163, 17, 0.6);
   border-radius: var(--hero-cta-radius);
@@ -280,7 +313,10 @@ select {
   text-decoration: none;
   background: rgba(252, 163, 17, 0.08);
   backdrop-filter: blur(4px);
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .services-hero-cta:hover {
@@ -298,150 +334,435 @@ select {
   transform: translateX(4px);
 }
 
-/* ── Hero video preview (bottom-right) ── */
-
-.services-hero-video-preview {
-  position: absolute;
-  z-index: 4;
-  right: var(--hero-preview-right);
-  bottom: var(--hero-preview-bottom);
-  display: flex;
+.services-hero-watch {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.services-hero-video-preview:hover {
-  transform: translateY(-3px);
-}
-
-.services-hero-video-preview:focus {
-  outline: 2px solid var(--hero-accent);
-  outline-offset: 4px;
-  border-radius: var(--hero-thumb-radius);
-}
-
-.hero-video-thumb {
-  position: relative;
-  width: var(--hero-thumb-width);
-  height: var(--hero-thumb-height);
-  border-radius: var(--hero-thumb-radius);
-  overflow: hidden;
-  border: 1.5px solid rgba(252, 163, 17, 0.4);
-  background: #0d2240;
-  flex-shrink: 0;
-}
-
-.hero-video-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-video-thumb.no-thumb {
-  background: linear-gradient(135deg, #0d2240 0%, #122b4a 100%);
-}
-
-.hero-video-thumb-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(7, 24, 45, 0.28);
-}
-
-.hero-video-preview-play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: var(--hero-play-size);
-  height: var(--hero-play-size);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--hero-accent);
-  border-radius: 50%;
-  color: var(--hero-bg-dark);
-  box-shadow: 0 0 0 6px rgba(252, 163, 17, 0.2);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
-  z-index: 1;
-}
-
-.services-hero-video-preview:hover .hero-video-preview-play {
-  box-shadow: 0 0 0 10px rgba(252, 163, 17, 0.15);
-  transform: translate(-50%, -50%) scale(1.08);
-}
-
-.hero-video-preview-label {
-  display: none;
-}
-
-.hero-video-preview-label span:last-child {
-  color: var(--hero-subtext);
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-text);
+  font: inherit;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
+  line-height: 1.35;
+  text-align: left;
   text-transform: uppercase;
-  white-space: nowrap;
+  cursor: pointer;
 }
 
-.hero-video-dot {
-  display: block;
-  width: 6px;
-  height: 6px;
-  background: var(--hero-accent);
+.services-hero-watch-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  animation: hero-dot-pulse 2s ease-in-out infinite;
+  background: #fff;
+  color: var(--hero-bg-dark);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
-@keyframes hero-dot-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.7); }
+.services-hero-watch:hover .services-hero-watch-icon {
+  background: var(--hero-accent);
+  transform: scale(1.08);
 }
 
-/* ── Responsive overrides (mobile) ── */
-
-@media (max-width: 768px) {
-  .services-hero {
-    --hero-padding-x:        24px;
-    --hero-content-offset-y: 40px;
-    --hero-preview-right:    24px;
-    --hero-preview-bottom:   90px;
-    --hero-thumb-width:      86px;
-    --hero-thumb-height:     56px;
-    --hero-play-size:        26px;
-    --hero-wm-opacity-top:   0.07;
-    --hero-wm-opacity-mid:   0.02;
-  }
+.services-hero-watch:focus-visible,
+.hero-video-card:focus-visible,
+.hero-product-thumb:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
 }
 
-/* Hero scroll */
+/* ── Feature cards (2 x 2) ── */
+
+.hero-feature-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hero-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--hero-card-radius);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-feature-card svg {
+  color: var(--hero-accent);
+  margin-bottom: 8px;
+}
+
+.hero-feature-card strong {
+  color: var(--hero-text);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.hero-feature-card span {
+  color: var(--hero-subtext);
+  font-size: 12px;
+}
+
+/* ── Video card ── */
+
+.hero-video-card {
+  position: relative;
+  height: var(--hero-video-card-height);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--hero-card-radius);
+  background: #14161b;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-video-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(252, 163, 17, 0.6);
+}
+
+.hero-video-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-video-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.hero-video-card-text {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: var(--hero-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.hero-video-card-play {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hero-bg-dark);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-video-card:hover .hero-video-card-play {
+  background: var(--hero-accent);
+  transform: scale(1.08);
+}
+
+/* ── Product thumbnails (bottom-left) → jump to the product section ── */
+
+.hero-product-nav {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-product-thumb {
+  position: relative;
+  display: block;
+  width: var(--hero-thumb-width);
+  height: var(--hero-thumb-height);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--hero-thumb-radius);
+  background: #14161b;
+  color: var(--hero-text);
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-product-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-product-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+.hero-product-thumb span {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+
+.hero-product-thumb:hover {
+  transform: translateY(-4px);
+  border-color: var(--hero-accent);
+}
+
+/* ── Scroll indicator ── */
 
 .services-scroll {
   position: absolute;
   z-index: 3;
-
-  right: 70px;
-  bottom: 35px;
-
+  right: var(--hero-scroll-right);
+  bottom: var(--hero-scroll-bottom);
   display: flex;
   align-items: center;
-
   gap: 15px;
-
   color: #c7d0dc;
-
   font-size: 10px;
-
   letter-spacing: 3px;
 }
 
 .scroll-line {
   width: 55px;
   height: 1px;
-
   background: #fca311;
+}
+
+/* ── Video lightbox ── */
+
+.hero-video-modal[hidden] {
+  display: none;
+}
+
+.hero-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.hero-video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 9, 18, 0.86);
+}
+
+.hero-video-modal-dialog {
+  position: relative;
+  width: min(960px, 100%);
+}
+
+.hero-video-modal-dialog video {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  border-radius: 12px;
+  background: #000;
+}
+
+.hero-video-modal-close {
+  position: absolute;
+  right: 0;
+  top: -44px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hero-video-modal-close:hover {
+  background: var(--hero-accent, #fca311);
+  color: #07182d;
+}
+
+/* Anchor targets sit below the fixed topbar */
+
+#featured-product,
+#robotics,
+#tablets,
+#other-offers {
+  scroll-margin-top: 90px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Responsive: tablet / mobile ── */
+
+@media (max-width: 1100px) {
+  .services-hero {
+    --hero-padding-x: 40px;
+    --hero-scroll-right: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Dog sits at the top as an image block; everything else flows beneath it */
+  .services-hero {
+    --hero-padding-x: 24px;
+    --hero-top-space: 350px;
+    --hero-left-offset-y: 20px;
+    --hero-right-offset-y: 0px;
+    --hero-bottom-space: 0px;
+    --hero-h1-size-min: 34px;
+    --hero-h1-size-fluid: 8vw;
+    --hero-h1-size-max: 48px;
+    --hero-h1-max-width: 100%;
+    --hero-p-size: 15px;
+    --hero-p-max-width: 100%;
+    --hero-cta-gap-top: 28px;
+    --hero-wm-opacity-top: 0.07;
+    --hero-wm-opacity-mid: 0.02;
+
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    padding-bottom: 36px;
+  }
+
+  .services-hero-bg {
+    bottom: auto;
+    height: 380px;
+    background-size: cover;
+    background-position: 50% 45%;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+
+  .services-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0) 22%,
+      rgba(0, 0, 0, 0) 48%,
+      var(--hero-bg-dark) 78%
+    );
+  }
+
+  .services-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .services-hero-content,
+  .services-hero-side,
+  .hero-product-nav {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero-video-card {
+    --hero-video-card-height: 170px;
+  }
+
+  /* Thumbnails become a swipeable row under the cards */
+  .hero-product-nav {
+    margin: 0 calc(var(--hero-padding-x) * -1);
+    padding: 0 var(--hero-padding-x) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--hero-padding-x);
+    scrollbar-width: none;
+  }
+
+  .hero-product-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-product-thumb {
+    flex: 0 0 auto;
+    width: 128px;
+    height: 88px;
+    scroll-snap-align: start;
+  }
+
+  .services-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-hero-actions {
+    gap: 18px;
+  }
+
+  .hero-feature-card {
+    padding: 14px 12px 12px;
+  }
+
+  .hero-feature-card strong {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-video-card,
+  .hero-product-thumb,
+  .services-hero-watch-icon,
+  .hero-video-card-play {
+    transition: none;
+  }
 }
 
 /* =========================================================
@@ -963,62 +1284,15 @@ select {
 
   overflow: hidden;
 
-  padding: 110px 5.5% 130px;
+  padding: 0 5.5% 130px;
 
   background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 48%, #ffffff 100%);
 
   color: #07162f;
 }
 
-/* =========================================================
-   PRODUCTS HERO - IMMERSIVE VIDEO
-   Full-width video playing behind the text, dark navy overlay,
-   glass highlight cards. The video fills the whole hero
-   (.products-hero-video is positioned behind the copy).
-========================================================= */
+/* Small orange label above each product category heading */
 
-.products-hero {
-  /* side padding that lines up with the 1380px content width */
-  --im-pad: max(5.5vw, calc((100vw - 1380px) / 2));
-
-  position: relative;
-  z-index: 1;
-
-  /* break out of the section padding: flush with the top, full width */
-  width: 100vw;
-  max-width: none;
-
-  margin: -110px 0 0 calc(50% - 50vw);
-
-  min-height: 720px;
-
-  padding: 130px var(--im-pad) 110px;
-
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 660px)
-    minmax(0, 1fr);
-
-  align-items: center;
-
-  gap: clamp(40px, 6vw, 100px);
-
-  overflow: hidden;
-
-  background: #07182d;
-}
-
-.products-hero-copy {
-  position: relative;
-  z-index: 2;
-
-  max-width: 610px;
-}
-
-/* Eyebrow */
-
-.products-eyebrow,
 .products-section-label {
   display: inline-flex;
   align-items: center;
@@ -1033,293 +1307,6 @@ select {
   letter-spacing: 0.12em;
 
   text-transform: uppercase;
-}
-
-.products-eyebrow {
-  color: #fca311;
-}
-
-.products-eyebrow i {
-  display: block;
-
-  width: 28px;
-  height: 2px;
-
-  background: #fca311;
-}
-
-/* Products heading */
-
-.products-hero h2 {
-  margin: 18px 0 20px;
-
-  color: #ffffff;
-
-  font-size: clamp(48px, 5.5vw, 78px);
-
-  line-height: 0.98;
-
-  letter-spacing: -0.045em;
-
-  font-weight: 600;
-}
-
-.products-hero h2 span {
-  display: block;
-
-  color: #fca311;
-}
-
-/* Products description */
-
-.products-hero-copy > p {
-  max-width: 530px;
-
-  margin: 0;
-
-  color: rgba(255, 255, 255, 0.78);
-
-  font-size: 17px;
-
-  line-height: 1.75;
-}
-
-/* =========================================================
-   PRODUCT HIGHLIGHTS (glass cards)
-========================================================= */
-
-.products-highlights {
-  display: grid;
-
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 12px;
-
-  margin-top: 38px;
-}
-
-.product-highlight {
-  min-width: 0;
-
-  display: flex;
-  align-items: center;
-
-  gap: 12px;
-
-  padding: 16px;
-
-  border: 1px solid rgba(255, 255, 255, 0.16);
-
-  border-radius: 14px;
-
-  background: rgba(255, 255, 255, 0.07);
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.highlight-icon {
-  flex: 0 0 39px;
-
-  width: 39px;
-  height: 39px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: rgba(252, 163, 17, 0.16);
-
-  color: #fca311;
-
-  font-size: 19px;
-}
-
-.product-highlight strong,
-.product-highlight small {
-  display: block;
-}
-
-.product-highlight strong {
-  color: #ffffff;
-
-  font-size: 12px;
-
-  line-height: 1.3;
-}
-
-.product-highlight small {
-  margin-top: 4px;
-
-  color: rgba(255, 255, 255, 0.64);
-
-  font-size: 10px;
-
-  line-height: 1.35;
-}
-
-/* =========================================================
-   PRODUCT VIDEO (full-width background)
-========================================================= */
-
-.products-hero-video {
-  position: absolute;
-  inset: 0;
-
-  z-index: 0;
-
-  min-width: 0;
-}
-
-.products-video-frame {
-  position: relative;
-
-  height: 100%;
-  min-height: 0;
-
-  overflow: hidden;
-
-  border-radius: 0;
-
-  background: #07162f;
-}
-
-.products-video {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-}
-
-/* Navy overlay: darker on the left where the text sits */
-
-.products-video-overlay {
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5, 16, 32, 0.94) 0%,
-      rgba(5, 18, 36, 0.78) 42%,
-      rgba(5, 18, 36, 0.2) 100%
-    ),
-    linear-gradient(180deg, transparent 55%, rgba(7, 24, 45, 0.85) 100%);
-
-  pointer-events: none;
-}
-
-/* Video label (top-right) */
-
-.products-video-label {
-  position: absolute;
-
-  top: 40px;
-  right: var(--im-pad);
-
-  display: inline-flex;
-  align-items: center;
-
-  gap: 9px;
-
-  padding: 9px 13px;
-
-  border: 1px solid rgba(255, 255, 255, 0.22);
-
-  border-radius: 100px;
-
-  background: rgba(7, 22, 47, 0.48);
-
-  backdrop-filter: blur(10px);
-
-  color: #ffffff;
-
-  font-size: 10px;
-  font-weight: 700;
-
-  letter-spacing: 0.12em;
-}
-
-.video-live-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: #f28a00;
-
-  box-shadow: 0 0 0 5px rgba(242, 138, 0, 0.16);
-}
-
-/* Video caption (bottom-right) */
-
-.products-video-caption {
-  position: absolute;
-
-  right: var(--im-pad);
-  bottom: 70px;
-
-  color: #ffffff;
-
-  text-align: right;
-}
-
-.products-video-caption strong {
-  display: block;
-
-  font-size: clamp(25px, 3vw, 40px);
-
-  letter-spacing: -0.03em;
-}
-
-.products-video-caption span {
-  display: block;
-
-  margin-top: 6px;
-
-  color: rgba(255, 255, 255, 0.78);
-
-  font-size: 14px;
-}
-
-/* Products hero - tablet and phone */
-
-@media (max-width: 1000px) {
-  .products-hero {
-    grid-template-columns: minmax(0, 1fr);
-
-    min-height: 0;
-
-    padding-top: 110px;
-    padding-bottom: 80px;
-  }
-
-  .products-hero-copy {
-    max-width: 760px;
-  }
-
-  .products-video-caption {
-    display: none;
-  }
-}
-
-@media (max-width: 700px) {
-  .products-hero {
-    margin-top: -75px;
-    margin-bottom: 0;
-
-    padding: 90px var(--im-pad) 70px;
-  }
-
-  .products-video-label {
-    top: 24px;
-  }
 }
 
 /* =========================================================
@@ -1432,9 +1419,9 @@ select {
       to right,
       rgba(255, 255, 255, 0.72) 0%,
       rgba(220, 235, 248, 0.45) 45%,
-      rgba(190, 215, 240, 0.10) 100%
+      rgba(190, 215, 240, 0.1) 100%
     ),
-    url('../assets/robot-bg1.png') center center / cover no-repeat;
+    url("../assets/servicebg.jpg") center center / cover no-repeat;
   color: #07162f;
 }
 /* Subtle technology pattern */
@@ -1443,11 +1430,7 @@ select {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle,
-    rgba(0, 0, 0, 0.04) 1px,
-    transparent 1px
-  );
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
   opacity: 0.5;
   pointer-events: none;
@@ -1992,33 +1975,6 @@ select {
 ========================================================= */
 
 @media (max-width: 1100px) {
-  /* Hero */
-
-  .services-hero {
-    height: 680px;
-    min-height: 80vh;
-  }
-
-  .services-hero-content {
-    padding: 0 7%;
-  }
-
-  .services-hero h1 {
-    font-size: clamp(48px, 8vw, 70px);
-
-    letter-spacing: -2px;
-  }
-
-  .services-hero p {
-    max-width: 560px;
-
-    font-size: 16px;
-  }
-
-  .services-scroll {
-    right: 7%;
-  }
-
   /* What we do */
 
   .what-we-do {
@@ -2099,73 +2055,6 @@ select {
 ========================================================= */
 
 @media (max-width: 700px) {
-  /* Hero */
-
-  .services-hero {
-    height: 650px;
-
-    min-height: calc(100vh - 70px);
-  }
-
-  .services-hero-bg {
-    background-position: 62% center;
-  }
-
-  .services-hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(4, 16, 32, 0.95) 0%,
-      rgba(5, 20, 39, 0.78) 100%
-    );
-  }
-
-  .services-hero-content {
-    padding: 0 8%;
-  }
-
-  .services-hero-label {
-    gap: 12px;
-
-    font-size: 11px;
-
-    letter-spacing: 3px;
-  }
-
-  .services-hero-label::before {
-    width: 30px;
-  }
-
-  .services-hero h1 {
-    font-size: clamp(42px, 12vw, 58px);
-
-    line-height: 1.05;
-
-    letter-spacing: -1.5px;
-  }
-
-  .services-hero p {
-    margin-top: 25px;
-
-    font-size: 15px;
-
-    line-height: 1.7;
-  }
-
-  .services-hero-line {
-    margin-top: 28px;
-  }
-
-  .services-scroll {
-    left: 8%;
-    right: auto;
-
-    bottom: 25px;
-
-    font-size: 9px;
-
-    letter-spacing: 2px;
-  }
-
   /* What we do */
 
   .what-we-do {
@@ -2287,25 +2176,7 @@ select {
   /* Products */
 
   .products-showcase {
-    padding: 75px 5% 90px;
-  }
-
-  .products-hero h2 {
-    font-size: clamp(42px, 12vw, 62px);
-  }
-
-  .products-hero-copy > p {
-    font-size: 15px;
-  }
-
-  /* Highlights */
-
-  .products-highlights {
-    grid-template-columns: 1fr;
-
-    gap: 12px;
-
-    margin-top: 30px;
+    padding: 0 5% 90px;
   }
 
   /* Section heading */
