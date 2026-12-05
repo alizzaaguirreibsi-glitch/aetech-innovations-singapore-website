@@ -94,7 +94,7 @@ select {
 
 /* 3. ROBOTICS: navy */
 #robotics {
-  --bg-image: url("../assets/servicebg.jpg");
+  --bg-image: url("../assets/servicebg4.jpg");
   --bg-tint: 0.7;
   --bg-tint-rgb: var(--navy-rgb);
   --bg-fade: 0.92; /* NEW: top and bottom edges melt into navy (0 = off) */
