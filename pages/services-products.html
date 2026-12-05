@@ -295,9 +295,94 @@
               <span>Latest Innovation.</span>
             </h2>
 
-            <!-- CONTENT -->
-            <div class="featured-product-content">
-              <!-- LEFT: VIDEO -->
+            <!-- PRODUCT INFORMATION (centered, above the stage) -->
+            <div class="featured-product-text sp-intro">
+              <span class="featured-product-number"> 01 / FEATURED </span>
+              <h3>Smart Pole</h3>
+              <p>
+                One multifunction pole that brings surveillance, weather
+                sensing, lighting, public information, emergency response,
+                connectivity and EV charging into a single streamlined
+                structure, so cities, campuses and developments can roll out
+                smart infrastructure with less hardware and a smaller footprint.
+              </p>
+            </div>
+
+            <!-- STAGE: key features (left) | video | key features (right) -->
+            <div class="sp-stage">
+              <ul
+                class="sp-callouts sp-callouts-left"
+                role="list"
+                aria-label="Smart Pole key features"
+              >
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="7" width="14" height="9" rx="2" />
+                      <path d="M17 10l4-2v8l-4-2" />
+                      <path d="M8 20h4M10 16v4" />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>PTZ camera</strong>
+                    <span>Pan, tilt and zoom coverage</span>
+                  </span>
+                </li>
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M9 18h6M10 21h4" />
+                      <path
+                        d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>Smart lighting</strong>
+                    <span>Street and area illumination</span>
+                  </span>
+                </li>
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M13 2L5 14h6l-1 8 8-12h-6z" />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>EV charger</strong>
+                    <span>Power for electric vehicles</span>
+                  </span>
+                </li>
+              </ul>
+
+              <!-- VIDEO -->
               <div class="featured-product-video custom-video-player">
                 <video
                   class="custom-video"
@@ -392,28 +477,86 @@
                 </div>
               </div>
 
-              <!-- RIGHT: PRODUCT INFORMATION -->
-              <div class="featured-product-text">
-                <span class="featured-product-number"> 01 / FEATURED </span>
+              <ul
+                class="sp-callouts sp-callouts-right"
+                role="list"
+                aria-label="More Smart Pole key features"
+              >
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M6.5 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 16.6 9 4.5 4.5 0 0 1 17 18z"
+                      />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>Weather station</strong>
+                    <span>Live local conditions</span>
+                  </span>
+                </li>
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0" />
+                      <circle cx="12" cy="19" r="1" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>Wireless AP (Wi-Fi)</strong>
+                    <span>Public wireless access</span>
+                  </span>
+                </li>
+                <li class="sp-callout">
+                  <span class="sp-callout-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="12" r="3.5" />
+                      <path
+                        d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"
+                      />
+                    </svg>
+                  </span>
+                  <span class="sp-callout-text">
+                    <strong>SOS rescue</strong>
+                    <span>Emergency help point</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
 
-                <h3>Smart Pole</h3>
-
-                <p>
-                  Discover the latest innovation from AETECH Innovations,
-                  designed to bring intelligent technology and practical
-                  solutions into real-world environments.
-                </p>
-
-                <p>
-                  Explore how our newest product can help organizations embrace
-                  smarter, more efficient, and more connected solutions.
-                </p>
-
-                <a href="contact.html" class="featured-product-link">
-                  Inquire about this product
-                  <span>→</span>
-                </a>
-              </div>
+            <div class="sp-cta">
+              <a href="contact.html" class="featured-product-link">
+                Inquire about this product
+                <span>→</span>
+              </a>
             </div>
           </div>
         </section>
@@ -557,6 +700,9 @@
               Powerful performance. Seamless connectivity. Built for work,
               learning, and entertainment.
             </p>
+            <a href="contact.html" class="products-view-link"
+              >View all tablets <span>→</span></a
+            >
           </header>
 
           <article class="orbit-row orbit-wifi">
@@ -611,6 +757,9 @@
         >
           <div class="orbit-offers-heading">
             <h3>Other Offers</h3>
+            <a href="contact.html" class="products-view-link"
+              >View all offers <span>→</span></a
+            >
           </div>
           <p class="orbit-offers-intro">
             Essential devices and smart solutions for safer, more connected
