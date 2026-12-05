@@ -94,9 +94,12 @@ select {
 
 /* 3. ROBOTICS: navy */
 #robotics {
-  --bg-image: url("../assets/");
-  --bg-tint: 0.85;
+  --bg-image: url("../assets/servicebg.jpg");
+  --bg-tint: 0.7;
   --bg-tint-rgb: var(--navy-rgb);
+  --bg-fade: 0.92; /* NEW: top and bottom edges melt into navy (0 = off) */
+  --bg-fade-size: 26%; /* NEW: how far that fade reaches in from each edge */
+  --bg-shade: 0.55;
 }
 
 /* 4. TABLETS: light */
@@ -1645,50 +1648,25 @@ html {
   overflow: hidden;
   /* picture + tint come from the SECTION BACKGROUNDS panel at the top */
   background:
+    linear-gradient(
+      180deg,
+      rgba(var(--bg-tint-rgb), var(--bg-fade)) 0%,
+      rgba(var(--bg-tint-rgb), 0) var(--bg-fade-size),
+      rgba(var(--bg-tint-rgb), 0) calc(100% - var(--bg-fade-size)),
+      rgba(var(--bg-tint-rgb), var(--bg-fade)) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(var(--bg-tint-rgb), var(--bg-shade)) 0%,
+      rgba(var(--bg-tint-rgb), 0) 55%
+    ),
     var(--bg-layer),
     linear-gradient(160deg, #0a1e38 0%, #07182d 55%, #050f1d 100%);
   color: #ffffff;
-}
-/* Subtle technology pattern */
-
-.robotics-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.07) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-/* Decorative orbital ring */
-
-.robotics-section::after {
-  content: "";
-
-  position: absolute;
-
-  width: 650px;
-  height: 650px;
-
-  right: -300px;
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  border: 1px solid rgba(65, 137, 230, 0.12);
-
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 70px rgba(65, 137, 230, 0.025),
-    0 0 0 140px rgba(65, 137, 230, 0.018);
-
-  pointer-events: none;
+  background:
+    var(--bg-layer),
+    linear-gradient(160deg, #0a1e38 0%, #07182d 55%, #050f1d 100%);
+  color: #ffffff;
 }
 
 /* =========================================================
@@ -1704,24 +1682,6 @@ html {
   margin: 0 auto;
 
   padding: 90px 0 105px;
-}
-
-/* ── ROBOTICS background watermark text ── */
-.robotics-bg-text {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: clamp(80px, 14vw, 190px);
-  font-weight: 900;
-  letter-spacing: -6px;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 2.5px rgba(60, 90, 150, 0.45);
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-  z-index: 1;
 }
 
 /* Robotics heading */
@@ -3023,7 +2983,7 @@ html {
 
   text-decoration: none;
 
-  font-size: 13px;
+  font-size: 24px;
   font-weight: 700;
 
   transition: color 0.25s ease;
@@ -3102,13 +3062,13 @@ html {
 }
 
 .sp-intro {
-  max-width: 760px;
-  margin: 0 auto 56px;
+  max-width: 900px;
+  margin: 0 auto 34px;
   text-align: center;
 }
 
 .sp-intro h3 {
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .sp-intro p {
@@ -3116,9 +3076,11 @@ html {
 }
 
 .sp-stage {
-  --sp-video-w: clamp(440px, 42vw, 600px);
+  --sp-card-gap: 26px;
+  --sp-video-w: clamp(520px, 50vw, 760px);
+
+  --sp-line: 44px;
   --sp-video-ratio: 16 / 10;
-  --sp-line: 56px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--sp-video-w) minmax(0, 1fr);
@@ -3140,8 +3102,8 @@ html {
   padding: 26px 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  justify-content: center;
+  gap: var(--sp-card-gap);
 }
 
 .sp-callouts-left {
@@ -3161,8 +3123,8 @@ html {
   width: min(100%, 290px);
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 12px 14px;
   border: 1px solid rgba(20, 33, 61, 0.1);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.78);
@@ -3223,11 +3185,11 @@ html {
 
 .sp-callout-icon {
   flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
+  border-radius: 11px;
   background: linear-gradient(145deg, #14213d 0%, #0b1728 100%);
   color: #fca311;
   transition:
@@ -3249,14 +3211,14 @@ html {
 
 .sp-callout-text strong {
   color: #14213d;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .sp-callout-text span {
   color: #5b6a80;
-  font-size: 12.5px;
+  font-size: 11.5px;
   line-height: 1.4;
 }
 
@@ -3270,7 +3232,7 @@ html {
 }
 
 /* Below 1200px the callouts drop under the video in a tidy grid */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .sp-stage {
     --sp-video-w: 100%;
     --sp-video-ratio: 16 / 10;
@@ -4530,5 +4492,162 @@ html {
   .orbit-offer,
   .orbit-circle img {
     transition: none;
+  }
+}
+
+/* =========================================================
+   SMART POLE: compact top (desktop only, 1001px and wider)
+========================================================= */
+@media (min-width: 1001px) {
+  #featured-product .featured-product-container {
+    padding: 70px 0 80px;
+  }
+
+  #featured-product .featured-product-label {
+    margin-bottom: 14px;
+  }
+
+  #featured-product h2 {
+    margin-bottom: 28px;
+    font-size: clamp(42px, 4.6vw, 64px);
+    letter-spacing: -2.5px;
+  }
+
+  #featured-product .featured-product-number {
+    margin-bottom: 8px;
+  }
+
+  #featured-product .sp-intro h3 {
+    margin-bottom: 10px;
+    font-size: clamp(30px, 2.8vw, 38px);
+  }
+}
+
+/* =========================================================
+   ROBOTICS CARDS (dark glass cards on the navy section)
+   Same size and alignment for all three: image on top, text
+   in the middle, link pinned to the bottom edge.
+========================================================= */
+
+.robotics-section .robot-product-grid {
+  gap: 22px;
+  align-items: stretch;
+}
+
+.robotics-section .product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.robotics-section .product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(252, 163, 17, 0.6);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(252, 163, 17, 0.25);
+}
+
+/* Image: one shape for all three, fading into the card body */
+.robotics-section .product-card-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #0a1e38;
+}
+
+.robotics-section .product-card-image::after {
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(7, 24, 45, 0.6) 100%
+  );
+}
+
+/* Number badge: dark glass pill with an orange number */
+.robotics-section .product-index {
+  top: 16px;
+  left: 16px;
+  padding: 6px 11px;
+  border: 1px solid rgba(252, 163, 17, 0.55);
+  border-radius: 999px;
+  background: rgba(7, 24, 45, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fca311;
+  letter-spacing: 1px;
+}
+
+/* Body fills the remaining height so the link lines up across cards */
+.robotics-section .product-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 22px;
+  background: transparent;
+}
+
+.robotics-section .product-type {
+  color: #fca311;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.robotics-section .product-symbol {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fca311;
+  font-size: 16px;
+}
+
+.robotics-section .product-card h4 {
+  margin: 14px 0 10px;
+  color: #ffffff;
+  font-size: 23px;
+}
+
+.robotics-section .product-card p {
+  flex: 1;
+  min-height: 0;
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Link: full-width row with a divider, arrow on the right */
+.robotics-section .product-card-body a {
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fca311;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.robotics-section .product-card-body a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .robotics-section .robot-product-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .robotics-section .product-card-image {
+    height: auto;
   }
 }
