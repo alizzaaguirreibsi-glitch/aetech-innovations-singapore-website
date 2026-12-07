@@ -389,31 +389,135 @@ select {
   margin-top: var(--hero-cta-gap-top);
 }
 
+/* CTA button: bracket frame + sliding orange fill on hover.
+   Change the colours with the --cta-* variables in the first rule. */
+
 .services-hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: var(--hero-cta-padding);
-  border: 1.5px solid rgba(252, 163, 17, 0.6);
-  border-radius: var(--hero-cta-radius);
-  color: var(--hero-text);
+  --cta-fill: #fca311; /* button face */
+  --cta-text: #161616;
+  --cta-slide: #19192d; /* colour that slides in on hover */
+  --cta-text-hover: #ffffff; /* label colour while hovered */
+  --cta-frame: rgba(255, 255, 255, 0.6); /* the two bracket lines */
+
+  position: relative;
+  display: inline-block;
+  padding: 8px;
+  color: var(--cta-text);
   font-size: var(--hero-cta-font-size);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   text-decoration: none;
-  background: rgba(252, 163, 17, 0.08);
-  backdrop-filter: blur(4px);
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+  transition: all 0.15s ease;
 }
 
-.services-hero-cta:hover {
-  background: var(--hero-accent);
-  border-color: var(--hero-accent);
-  color: var(--hero-bg-dark);
+/* Top and bottom bracket lines */
+.services-hero-cta::before,
+.services-hero-cta::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% - 5px);
+  border: 1px solid var(--cta-frame);
+  transition: all 0.15s ease;
+}
+
+.services-hero-cta::before {
+  top: 0;
+  border-bottom-width: 0;
+}
+
+.services-hero-cta::after {
+  bottom: 0;
+  border-top-width: 0;
+}
+
+/* Press effect: the brackets close in */
+.services-hero-cta:active::before,
+.services-hero-cta:active::after {
+  left: 3px;
+  right: 3px;
+}
+
+.services-hero-cta:active::before {
+  top: 3px;
+}
+
+.services-hero-cta:active::after {
+  bottom: 3px;
+}
+
+.services-hero-cta:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+/* Button face */
+.cta-lg {
+  position: relative;
+  display: block;
+  padding: var(--hero-cta-padding);
+  overflow: hidden;
+  background: var(--cta-fill);
+}
+
+/* Small corner details */
+.cta-lg::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background: var(--cta-fill);
+}
+
+.cta-lg::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--cta-fill);
+  transition: all 0.2s ease;
+}
+
+/* The slanted orange fill that slides in */
+.cta-sl {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: -8px;
+  width: 0;
+  background: var(--cta-slide);
+  transform: skew(-15deg);
+  transition: all 0.2s ease;
+}
+
+.cta-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+}
+
+.services-hero-cta:hover .cta-sl {
+  width: calc(100% + 15px);
+}
+
+.services-hero-cta:hover .cta-lg::after {
+  background: #ffffff;
+}
+
+.services-hero-cta:hover .cta-text {
+  color: var(--cta-text-hover);
 }
 
 .services-hero-cta svg {
@@ -424,7 +528,6 @@ select {
 .services-hero-cta:hover svg {
   transform: translateX(4px);
 }
-
 .services-hero-watch {
   display: inline-flex;
   align-items: center;
@@ -508,6 +611,89 @@ select {
 .hero-feature-card span {
   color: var(--hero-subtext);
   font-size: 12px;
+}
+
+/* Hover / keyboard focus: card lifts, border turns orange, icon grows,
+   and an orange panel slides up with one extra detail. */
+
+.hero-feature-card {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hero-feature-card svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-feature-card:hover,
+.hero-feature-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(252, 163, 17, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(252, 163, 17, 0.25);
+}
+
+.hero-feature-card:hover svg,
+.hero-feature-card:focus-visible svg {
+  transform: scale(1.15);
+}
+
+.hero-feature-card:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}
+
+/* The slide-up detail panel */
+.hero-feature-card .hero-feature-detail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  background: linear-gradient(160deg, var(--hero-accent) 0%, #ffbe46 100%);
+  color: var(--hero-bg-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  transform: translateY(101%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-feature-card:hover .hero-feature-detail,
+.hero-feature-card:focus-visible .hero-feature-detail {
+  transform: translateY(0);
+}
+
+/* Touch screens have no hover: show the detail as small text instead */
+@media (hover: none) {
+  .hero-feature-card .hero-feature-detail {
+    position: static;
+    display: block;
+    padding: 0;
+    margin-top: 6px;
+    background: none;
+    color: var(--hero-subtext);
+    font-size: 11.5px;
+    font-weight: 400;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-feature-card,
+  .hero-feature-card svg,
+  .hero-feature-card .hero-feature-detail {
+    transition: none;
+  }
 }
 
 /* ── Video card ── */
@@ -4649,5 +4835,190 @@ html {
 @media (max-width: 700px) {
   .robotics-section .product-card-image {
     height: auto;
+  }
+}
+
+/* =========================================================
+   ROBOTICS: FINAL OVERRIDES  (keep this block LAST in the file)
+   Uses #robotics so it wins over every older robotics rule.
+   Tint controls for this section now live here.
+========================================================= */
+
+#robotics {
+  --bg-tint: 0.7; /* lower = more of your picture shows */
+  --bg-fade: 0.92; /* top and bottom edges melt into navy (0 = off) */
+  --bg-fade-size: 26%; /* how far that fade reaches in from each edge */
+  --bg-shade: 0.55; /* extra darkness on the left behind the heading (0 = off) */
+}
+
+#robotics.robotics-section {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(var(--bg-tint-rgb), var(--bg-fade)) 0%,
+      rgba(var(--bg-tint-rgb), 0) var(--bg-fade-size),
+      rgba(var(--bg-tint-rgb), 0) calc(100% - var(--bg-fade-size)),
+      rgba(var(--bg-tint-rgb), var(--bg-fade)) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(var(--bg-tint-rgb), var(--bg-shade)) 0%,
+      rgba(var(--bg-tint-rgb), 0) 55%
+    ),
+    var(--bg-layer),
+    linear-gradient(160deg, #0a1e38 0%, #07182d 55%, #050f1d 100%);
+}
+
+/* Removes the CSS dot grid and the half-circle ring on the right */
+#robotics.robotics-section::before,
+#robotics.robotics-section::after {
+  content: none;
+  display: none;
+}
+
+/* ---------- Cards: solid navy, orange accents ---------- */
+
+#robotics .robot-product-grid {
+  gap: 24px;
+  align-items: stretch;
+}
+
+#robotics .product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #0f2442 0%, #0a1a31 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+#robotics .product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(90deg, #fca311 0%, #ffd37a 60%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+#robotics .product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(252, 163, 17, 0.5);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5);
+}
+
+#robotics .product-card:hover::before {
+  transform: scaleX(1);
+}
+
+#robotics .product-card-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #0a1e38;
+}
+
+#robotics .product-card-image::after {
+  background: linear-gradient(180deg, transparent 50%, #0f2442 100%);
+}
+
+#robotics .product-index {
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border: 1px solid rgba(252, 163, 17, 0.6);
+  border-radius: 999px;
+  background: rgba(7, 24, 45, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fca311;
+  letter-spacing: 1px;
+}
+
+#robotics .product-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 24px;
+  background: transparent;
+}
+
+#robotics .product-type {
+  color: #fca311;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+#robotics .product-symbol {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(252, 163, 17, 0.5);
+  background: rgba(252, 163, 17, 0.1);
+  color: #fca311;
+  font-size: 16px;
+}
+
+#robotics .product-card h4 {
+  margin: 14px 0 10px;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+#robotics .product-card p {
+  flex: 1;
+  min-height: 0;
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+#robotics .product-card-body a {
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+#robotics .product-card-body a span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(252, 163, 17, 0.55);
+  border-radius: 50%;
+  color: #fca311;
+  font-size: 16px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+#robotics .product-card-body a:hover {
+  color: #fca311;
+}
+
+#robotics .product-card-body a:hover span {
+  transform: none;
+  background: #fca311;
+  color: #07182d;
+}
+
+@media (max-width: 1100px) {
+  #robotics .robot-product-grid {
+    gap: 18px;
   }
 }
