@@ -1,46 +1,62 @@
 /* Mobile menu, topbar and footer are handled by /js/layout.js */
 
 /* =========================================================
-   COMPANY INTRODUCTION VIDEO
+   COMPANY INTRODUCTION VIDEO (hero card)
+   - Card shows a cover image with a play button
+   - Click: plays the video with sound and shows the controls
+   - Pause / finish: the cover and play button come back
 ========================================================= */
 
 const aboutVideo = document.getElementById("aboutCompanyVideo");
-const aboutVideoPlay = document.getElementById("aboutVideoPlay");
-const aboutVideoFrame = document.querySelector(".about-video-frame");
+const aboutVideoCard = document.getElementById("aboutVideoCard");
 
-if (aboutVideo && aboutVideoPlay && aboutVideoFrame) {
-  /* ================================================
-       PLAY / PAUSE VIDEO
-    ================================================ */
+if (aboutVideo && aboutVideoCard) {
+  /* ---------- click the card to play ---------- */
+  // (while playing, the browser's own controls handle pause / volume)
 
-  // First press while it auto-plays muted turns the sound on;
-  // later presses pause / resume.
-  aboutVideoPlay.addEventListener("click", function () {
+  aboutVideoCard.addEventListener("click", function () {
     if (aboutVideo.paused) {
-      aboutVideo.muted = false;
-      aboutVideo.play();
-    } else if (aboutVideo.muted) {
-      aboutVideo.muted = false;
-    } else {
-      aboutVideo.pause();
+      aboutVideo.play().catch(function () {});
     }
   });
 
-  // Keep the overlay in sync however the video starts or stops
-  // (button, scroll autoplay, scroll pause).
+  /* ---------- keep the card in sync with the video ---------- */
+
   aboutVideo.addEventListener("play", function () {
-    aboutVideoFrame.classList.add("is-playing");
+    aboutVideoCard.classList.add("is-playing");
+    aboutVideo.controls = true;
   });
 
   aboutVideo.addEventListener("pause", function () {
-    aboutVideoFrame.classList.remove("is-playing");
+    aboutVideoCard.classList.remove("is-playing");
+    aboutVideo.controls = false;
   });
 
-  /* ================================================
-       VIDEO ENDED
-    ================================================ */
+  /* ---------- when the video ends, go back to the cover ---------- */
 
   aboutVideo.addEventListener("ended", function () {
-    aboutVideoFrame.classList.remove("is-playing");
+    aboutVideo.currentTime = 0;
+    aboutVideo.load(); // shows the cover image again
+    aboutVideoCard.classList.remove("is-playing");
+    aboutVideo.controls = false;
   });
+
+  /* ---------- pause when the hero scrolls out of view ---------- */
+
+  const aboutHero = document.querySelector(".about-hero");
+
+  if (aboutHero && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting && !aboutVideo.paused) {
+            aboutVideo.pause();
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+
+    heroObserver.observe(aboutHero);
+  }
 }

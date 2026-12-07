@@ -6,6 +6,12 @@
 
     <title>About | AETECH Innovations Singapore</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/index.css" />
     <link rel="stylesheet" href="../css/about.css" />
@@ -28,64 +34,59 @@
     <main>
       <!-- ABOUT HERO -->
       <section class="about-hero">
+        <!-- CONTENT -->
         <div class="about-hero-container">
-          <!-- LEFT: INTRODUCTION -->
-          <div class="about-hero-content">
-            <div class="about-hero-label">ABOUT AETECH</div>
-
-            <h1>
-              Shaping Smarter Communities Through
-              <span>Intelligent Solutions.</span>
-            </h1>
-
-            <p>
-              AETECH Innovations brings together technology, strategy, and
-              innovation to create practical solutions for smarter cities,
-              education, and a more connected future.
-            </p>
-
-            <a href="#our-story" class="about-hero-link">
-              Discover our story
-              <span>→</span>
-            </a>
+          <div class="about-hero-label">
+            <span class="about-hero-line"></span>
+            ABOUT AETECH
+            <span class="about-hero-line"></span>
           </div>
 
-          <!-- RIGHT: COMPANY VIDEO -->
-          <div class="about-hero-media">
-            <div class="about-video-frame">
+          <h1>
+            Shaping Smarter Communities Through
+            <span>Intelligent Solutions.</span>
+          </h1>
+
+          <p>
+            AETECH Innovations brings together technology, strategy, and
+            innovation to create practical solutions for smarter cities,
+            education, and a more connected future.
+          </p>
+
+          <!-- VIDEO CARD -->
+          <div class="about-video-wrap">
+            <div class="about-video-card" id="aboutVideoCard">
               <video
                 id="aboutCompanyVideo"
-                class="about-company-video"
-                muted
+                class="about-video"
                 playsinline
                 preload="metadata"
-                poster="../assets/thumbnail.png"
+                poster="../assets/about-hero-poster.jpg"
               >
                 <source src="../assets/aetech-intro.mp4" type="video/mp4" />
-
                 Your browser does not support the video tag.
               </video>
 
-              <!-- VIDEO OVERLAY -->
-              <div class="about-video-overlay">
-                <div class="about-video-tag">
-                  <span></span>
-                  AETECH INNOVATIONS
-                </div>
+              <div class="about-video-shade"></div>
 
-                <button
-                  type="button"
-                  class="about-video-play"
-                  id="aboutVideoPlay"
-                  aria-label="Play company introduction video"
-                >
-                  <span class="play-icon">▶</span>
-                </button>
+              <button
+                type="button"
+                class="about-video-play"
+                id="aboutVideoPlay"
+                aria-label="Play company introduction video"
+              >
+                <span class="about-play-ring">
+                  <span class="about-play-core">
+                    <svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true">
+                      <path d="M20.5 10.2679C21.8333 11.0377 21.8333 12.9623 20.5 13.7321L3.25 23.6913C1.91667 24.4611 0.25 23.4989 0.25 21.9593L0.25 2.04071C0.25 0.501109 1.91667 -0.461142 3.25 0.308658L20.5 10.2679Z" fill="white" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
 
-                <div class="about-video-caption">
-                  <span>WATCH OUR STORY</span>
-                  <small>Company Introduction</small>
-                </div>
+              <div class="about-video-caption">
+                <strong>WATCH OUR STORY</strong>
+                <small>Company Introduction</small>
               </div>
             </div>
           </div>
@@ -98,30 +99,16 @@
 
       <section class="about-mission" id="our-story">
         <div class="about-mission-container">
-          <!-- SECTION LABEL -->
-          <div class="about-mission-label">
-            OUR MISSION
-            <span></span>
-          </div>
-
-          <!-- MAIN TITLE -->
-          <h2>
-            What We
-            <span>Believe.</span>
-          </h2>
-
-          <!-- CONTENT -->
           <div class="about-mission-content">
-            <!-- LEFT: IMAGE -->
-            <div class="about-mission-image">
-              <img
-                src="../assets/about-mission.avif"
-                alt="AETECH Innovations team working together"
-              />
-            </div>
-
-            <!-- RIGHT: TEXT -->
+            <!-- LEFT: TEXT -->
             <div class="about-mission-text">
+              <span class="about-mission-pill">OUR MISSION</span>
+
+              <h2>
+                What We
+                <span>Believe.</span>
+              </h2>
+
               <p>
                 At AETECH Innovations, we believe technology should create
                 meaningful impact. We bring together innovation, strategy, and
@@ -134,6 +121,65 @@
                 purposeful, and human-centered — turning ideas into solutions
                 that improve the way people learn, work, live, and connect.
               </p>
+
+              <div class="about-mission-actions">
+                <a
+                  href="#what-we-deliver"
+                  class="mission-btn mission-btn-primary"
+                >
+                  What we deliver
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="contact.html" class="mission-btn mission-btn-secondary">
+                  <span class="mission-btn-icon" aria-hidden="true">
+                    <svg width="10" height="11" viewBox="0 0 22 24" fill="none">
+                      <path d="M20.5 10.2679C21.8333 11.0377 21.8333 12.9623 20.5 13.7321L3.25 23.6913C1.91667 24.4611 0.25 23.4989 0.25 21.9593L0.25 2.04071C0.25 0.501109 1.91667 -0.461142 3.25 0.308658L20.5 10.2679Z" fill="white" />
+                    </svg>
+                  </span>
+                  Get in touch
+                </a>
+              </div>
+            </div>
+
+            <!-- RIGHT: IMAGE CARD -->
+            <div class="about-mission-visual">
+              <div class="about-mission-frame">
+                <img
+                  src="../assets/about-mission.avif"
+                  alt="AETECH Innovations team working together"
+                />
+              </div>
+
+              <!-- FLOATING BADGE -->
+              <div class="about-mission-badge">
+                <div class="mission-badge-icons">
+                  <span class="mission-badge-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="6" y="6" width="12" height="12" rx="2" />
+                      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                    </svg>
+                  </span>
+                  <span class="mission-badge-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" />
+                      <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
+                    </svg>
+                  </span>
+                  <span class="mission-badge-icon mission-badge-icon-light">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="8" r="3.5" />
+                      <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+                      <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7" />
+                    </svg>
+                  </span>
+                </div>
+                <p>Empowering Smart Cities<br />&amp; Education Across Asia</p>
+              </div>
+
+              <!-- LOGO CHIP -->
+             <div class="about-mission-chip">
+                <img src="../assets/aetech-logo1.png" alt="AETECH Innovations Singapore logo" />
+             </div>
             </div>
           </div>
         </div>
