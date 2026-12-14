@@ -131,3 +131,23 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   });
 });
+
+
+// Swap to the dark logo (same as scse-2027.js does)
+(function () {
+  const DARK_LOGO = "/assets/aetech-logo.png";
+
+  function swapLogo() {
+    const img = document.querySelector(".site .logo img");
+    if (!img) return false;
+    img.src = DARK_LOGO;
+    return true;
+  }
+
+  if (!swapLogo()) {
+    const obs = new MutationObserver(() => {
+      if (swapLogo()) obs.disconnect();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();

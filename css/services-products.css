@@ -9,22 +9,18 @@
 html {
   width: 100%;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   width: 100%;
   min-width: 0;
-
   margin: 0;
   padding: 0;
-
   font-family: Arial, Helvetica, sans-serif;
-
   background: #07182d;
   color: #07162f;
-
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -5020,5 +5016,307 @@ html {
 @media (max-width: 1100px) {
   #robotics .robot-product-grid {
     gap: 18px;
+  }
+}
+
+/* =========================================================
+   WHAT WE DO: scroll-driven image stack
+   Tuning (on .wwd-track):
+     --wwd-top    space kept clear for the fixed topbar
+     --wwd-step   scroll distance per image (bigger = slower)
+========================================================= */
+
+/* sticky needs a clipping ancestor, not a scrolling one */
+.what-we-do {
+  overflow: clip;
+}
+
+.wwd-track {
+  --wwd-top: 84px;
+  --wwd-h: calc(100vh - var(--wwd-top));
+  --wwd-step: 50vh;
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--wwd-h) + var(--wwd-step) * 2);
+}
+
+@supports (height: 100svh) {
+  .wwd-track {
+    --wwd-h: calc(100svh - var(--wwd-top));
+    --wwd-step: 75svh;
+  }
+}
+
+.wwd-sticky {
+  position: sticky;
+  top: var(--wwd-top);
+  height: var(--wwd-h);
+
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 110px);
+}
+
+/* ---------- image column: active card in the middle, neighbours peek in ---------- */
+
+.wwd-stack {
+  position: relative;
+  width: 100%;
+  height: min(76vh, 680px);
+  overflow: hidden; /* crops the neighbours like the reference */
+}
+
+@supports (height: 100svh) {
+  .wwd-stack {
+    height: min(76svh, 680px);
+  }
+}
+
+.wwd-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 58%;
+  margin: 0;
+
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dfe9ee;
+  box-shadow: 0 18px 40px rgba(7, 24, 45, 0.2);
+
+  transform: translateY(-50%);
+  will-change: transform, opacity;
+}
+
+.wwd-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* soft navy wash so the caption is readable */
+.wwd-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 24, 45, 0) 55%,
+    rgba(7, 24, 45, 0.6) 100%
+  );
+  pointer-events: none;
+}
+
+.wwd-card-number {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #fca311;
+  color: #07182d;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px rgba(7, 24, 45, 0.15);
+  transition: opacity 0.5s ease;
+}
+
+.wwd-card-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 3;
+
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: opacity 0.5s ease;
+}
+
+/* number and caption only on the card in the middle */
+.wwd-card[data-pos]:not([data-pos="active"]) .wwd-card-number,
+.wwd-card[data-pos]:not([data-pos="active"]) .wwd-card-caption {
+  opacity: 0;
+}
+
+/* ---------- text ---------- */
+
+.wwd-details {
+  display: grid;
+  align-items: start;
+  max-width: 560px;
+}
+
+.wwd-detail {
+  grid-area: 1 / 1;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+
+.wwd-detail.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.55s ease 0.2s,
+    transform 0.55s ease 0.2s,
+    visibility 0s;
+}
+
+.wwd-detail h3 {
+  margin: 0 0 22px;
+  color: #07182d;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.wwd-detail p {
+  margin: 0;
+  color: #526272;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* ---------- progress bars (not clickable) ---------- */
+
+.wwd-progress {
+  grid-area: 2 / 1;
+  display: flex;
+  gap: 8px;
+  margin-top: 34px;
+}
+
+.wwd-progress span {
+  width: 34px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(7, 24, 45, 0.15);
+  transition:
+    background-color 0.4s ease,
+    width 0.4s ease;
+}
+
+.wwd-progress span.is-active {
+  width: 56px;
+  background: #fca311;
+}
+
+/* ---------- tablet: image on top, text below ---------- */
+
+@media (max-width: 1100px) {
+  .what-we-do .wwd-track {
+    --wwd-top: 76px;
+    width: 86%;
+    margin: 0 auto;
+  }
+
+  .wwd-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 28px;
+  }
+
+  .wwd-stack {
+    width: min(100%, 440px);
+    height: clamp(260px, 42vh, 420px);
+    margin: 0 auto;
+  }
+
+  .wwd-details {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .wwd-detail p {
+    font-size: 16px;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 700px) {
+  .what-we-do .wwd-track {
+    --wwd-top: 72px;
+    width: 84%;
+  }
+
+  .wwd-sticky {
+    gap: 22px;
+  }
+
+  .wwd-stack {
+    height: clamp(230px, 38vh, 330px);
+  }
+
+  .wwd-card {
+    border-radius: 14px;
+  }
+
+  .wwd-card-number {
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 10px;
+  }
+
+  .wwd-card-caption {
+    left: 12px;
+    bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .wwd-detail h3 {
+    margin-bottom: 12px;
+    font-size: clamp(21px, 6vw, 26px);
+  }
+
+  .wwd-detail p {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .wwd-detail .service-detail-count,
+  .wwd-detail .service-detail-category {
+    margin-bottom: 8px;
+  }
+
+  .wwd-detail .card-orange-line {
+    margin-bottom: 14px;
+  }
+
+  .wwd-progress {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwd-card,
+  .wwd-detail,
+  .wwd-progress span {
+    transition: none;
   }
 }

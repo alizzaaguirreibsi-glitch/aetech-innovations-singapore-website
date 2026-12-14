@@ -421,10 +421,11 @@ body {
 .hero-content h1 {
   max-width: 1250px;
   width: 100%;
+  font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
   font-size: clamp(39px, 4vw, 60px);
-  line-height: 1.08;
-  font-weight: 300;
-  letter-spacing: -2px;
+  line-height: 1.12;
+  font-weight: 200;
+  letter-spacing: -0.02em;
   color: #ffffff;
   margin: 0 auto 16px auto;
 }
@@ -3214,4 +3215,30 @@ html.is-locked {
   .lb-next {
     right: calc(50% - 68px);
   }
+}
+
+/* Trial: JetBrains Mono on the home hero headline */
+.hero-content h1 {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 650px) {
+  .hero-content h1 {
+    font-size: clamp(26px, 7.5vw, 40px);
+  }
+}
+
+/* Timeline: alternate photo sides automatically */
+@media (min-width: 681px) {
+  .event-row .event-node { order: 2; }
+
+  .event-row:nth-child(odd) > :is(.event-image, .event-media) { order: 1; }
+  .event-row:nth-child(odd) > .event-info { order: 3; }
+
+  .event-row:nth-child(even) > .event-info { order: 1; }
+  .event-row:nth-child(even) > :is(.event-image, .event-media) { order: 3; }
 }
