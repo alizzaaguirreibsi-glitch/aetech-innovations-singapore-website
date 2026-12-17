@@ -40,10 +40,16 @@
   // reveal: "" (fade up) | "left" | "right" | "zoom" | "fade"
   // stagger: ms between children (the element's children appear one by one)
   var AUTO = [
+    // Collaboration
     { selector: ".collaboration-heading", reveal: "" },
     { selector: ".partner-tabs", reveal: "fade", delay: "120ms" },
     { selector: ".industry-partners", stagger: "150" },
     { selector: ".local-partners-grid", stagger: "150" },
+
+    // Footer (label, heading, text and form appear one after another)
+    { selector: ".footer-newsletter-inner", stagger: "120" },
+    { selector: ".footer-grid", stagger: "150" },
+    { selector: ".footer-bottom p", reveal: "fade" },
   ];
 
   function applyAuto() {

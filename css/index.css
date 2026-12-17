@@ -2495,12 +2495,12 @@ html.is-locked {
 .collaboration-heading h2 {
   margin: 0 0 14px;
   color: var(--partners-text);
-  font-size: clamp(34px, 4vw, 52px);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(28px, 3.2vw, 44px);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -1.5px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
-
 .heading-line {
   width: 64px;
   height: 3px;
@@ -2729,6 +2729,7 @@ html.is-locked {
   display: inline-block;
   margin-bottom: 16px;
   color: #f28c28;
+  font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -2737,10 +2738,11 @@ html.is-locked {
 .local-partner-heading h2 {
   margin: 0 0 14px;
   color: var(--partners-text);
-  font-size: clamp(28px, 3vw, 38px);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(24px, 2.6vw, 34px);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.03em;
 }
 
 .local-partner-heading p {
@@ -2765,8 +2767,7 @@ html.is-locked {
 /* ---------- Mobile ---------- */
 @media (max-width: 650px) {
   .collaboration-heading h2 {
-    font-size: clamp(30px, 8vw, 38px);
-    letter-spacing: -0.8px;
+    font-size: clamp(26px, 7.5vw, 36px);
   }
 
   .collaboration-heading p {
@@ -2823,8 +2824,8 @@ html.is-locked {
     letter-spacing: 2px;
   }
 
-  .local-partner-heading h2 {
-    font-size: 30px;
+   .local-partner-heading h2 {
+    font-size: 24px;
   }
 
   .local-partner-heading p {
@@ -2854,6 +2855,7 @@ html.is-locked {
   background-image:
     linear-gradient(rgba(7, 24, 45, 0.78), rgba(7, 24, 45, 0.88)),
     url("../assets/newsletter-footer-bg.png");
+  background-origin: border-box;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2875,6 +2877,7 @@ html.is-locked {
   gap: 18px;
   margin-bottom: 22px;
   color: #fca311;
+  font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 4px;
@@ -2891,10 +2894,11 @@ html.is-locked {
 .footer-newsletter h2 {
   max-width: 950px;
   margin: 0 auto 18px;
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1.12;
-  font-weight: 300;
-  letter-spacing: -1.5px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .footer-newsletter p {
@@ -2916,26 +2920,43 @@ html.is-locked {
   flex: 1;
   min-width: 0;
   height: 56px;
-  padding: 0 22px;
-  border: 1px solid #304566;
-  border-radius: 6px;
+  padding: 0 26px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
   outline: none;
-  background-color: #ffffffd8;
-  color: #002374;
-  font-family: inherit;
-  font-size: 15px;
+  background-color: rgba(11, 23, 40, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 0.02em;
   transition:
     border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .newsletter-form input::placeholder {
-  color: #002374e2;
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 1; /* Firefox lowers it otherwise */
+}
+
+.newsletter-form input:hover {
+  border-color: rgba(252, 163, 17, 0.55);
 }
 
 .newsletter-form input:focus {
-  border-color: #4a80ff;
-  box-shadow: 0 0 0 2px rgba(252, 163, 17, 0.1);
+  border-color: #fca311;
+  background-color: rgba(11, 23, 40, 0.75);
+  box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.2);
+}
+
+.newsletter-form input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  box-shadow: 0 0 0 100px #0b1728 inset;
+  border-color: #fca311;
 }
 
 .newsletter-form button {
@@ -2943,10 +2964,10 @@ html.is-locked {
   min-width: 180px;
   padding: 0 28px;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   background-color: #fca311;
   color: #07182d;
-  font-family: inherit;
+  font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -3013,6 +3034,7 @@ html.is-locked {
 .footer-column h3 {
   margin: 0 0 22px;
   color: #fca311;
+  font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 2px;
