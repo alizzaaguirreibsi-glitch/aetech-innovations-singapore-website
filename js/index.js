@@ -1,65 +1,3 @@
-const eventCards = document.querySelectorAll(".event-card");
-const dots = document.querySelectorAll(".event-dot");
-
-const prevButton = document.getElementById("eventPrev");
-const nextButton = document.getElementById("eventNext");
-
-let currentEvent = 1;
-
-function updateCarousel() {
-  eventCards.forEach((card, index) => {
-    card.classList.remove("event-left", "event-center", "event-right");
-
-    let position =
-      (index - currentEvent + eventCards.length) % eventCards.length;
-
-    if (position === 0) {
-      card.classList.add("event-center");
-    } else if (position === 1) {
-      card.classList.add("event-right");
-    } else {
-      card.classList.add("event-left");
-    }
-  });
-
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("active", index === currentEvent);
-  });
-}
-
-if (nextButton) {
-  nextButton.addEventListener("click", () => {
-    currentEvent++;
-
-    if (currentEvent >= eventCards.length) {
-      currentEvent = 0;
-    }
-
-    updateCarousel();
-  });
-}
-
-if (prevButton) {
-  prevButton.addEventListener("click", () => {
-    currentEvent--;
-
-    if (currentEvent < 0) {
-      currentEvent = eventCards.length - 1;
-    }
-
-    updateCarousel();
-  });
-}
-
-dots.forEach((dot, index) => {
-  dot.addEventListener("click", () => {
-    currentEvent = index;
-    updateCarousel();
-  });
-});
-
-updateCarousel();
-
 /* =========================================
    EVENT IMAGE LIGHTBOX
 ========================================= */
@@ -113,41 +51,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* Mobile menu, topbar and footer are handled by /js/layout.js */
-
-/* ========================================
-   SCROLL REVEAL ANIMATION
-======================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const revealElements = document.querySelectorAll("[data-reveal]");
-
-  // Show everything immediately if reduced motion is preferred
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    revealElements.forEach((element) => {
-      element.classList.add("is-visible");
-    });
-    return;
-  }
-
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px",
-    },
-  );
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
-  });
-});
 
 /* =========================================
    HERO VIDEO: force autoplay on mobile
@@ -575,4 +478,39 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     init();
   }
+})();
+
+/* =========================================
+   COLLABORATION TABS
+   Paste at the bottom of js/index.js
+========================================= */
+(() => {
+  const tabs = [...document.querySelectorAll(".partner-tab")];
+  if (!tabs.length) return;
+
+  const select = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") next = tabs[0];
+      if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        select(next, true);
+      }
+    });
+  });
 })();

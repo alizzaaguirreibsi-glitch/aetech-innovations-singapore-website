@@ -24,6 +24,7 @@
     />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/animation.css" />
     <link
       rel="icon"
       type="image/png"
@@ -354,7 +355,7 @@
                 industry partnerships to help organizations build a more
                 connected and future-ready world.
               </p>
-              <a href="/pages/about.html" class="about-intro-link" data-reveal>
+              <a href="/pages/about.html" class="about-intro-link">
                 Discover AETECH <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -757,7 +758,7 @@
         </div>
         <div class="why-aetech-overlay"></div>
         <div class="why-aetech-container">
-          <div class="why-aetech-content">
+          <div class="why-aetech-content" data-reveal-stagger>
             <div class="why-aetech-label">
               <span>WHY AETECH INNOVATIONS</span>
               <i></i>
@@ -777,135 +778,94 @@
         </div>
       </section>
 
-      <!-- COLLABORATION SECTION -->
+      <!-- COLLABORATION SECTION (tabbed).-->
       <section class="collaboration">
         <div class="section-inner">
-          <!-- SECTION HEADING -->
-          <div class="collaboration-heading">
-            <span class="section-label" data-reveal>Collaboration</span>
-            <h2 data-reveal>Our Industry Partners</h2>
-            <p data-reveal>
-              Working with visionary organizations and industry leaders to
-              co-create smart solutions and build a better tomorrow.
+          <div class="collaboration-heading" data-reveal-stagger>
+            <span class="section-label">Collaboration</span>
+            <h2>Our Partners</h2>
+            <p>
+              Working with visionary organizations and local allies to co-create
+              smart solutions and build a better tomorrow.
             </p>
-            <div class="heading-line"></div>
           </div>
 
-          <div
-            class="industry-partners"
-            data-reveal="style --reveal-dalay 120ms"
-          >
-            <a
-              href="https://www.sutd.edu.sg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="partner-card"
-            >
+          <!-- TABS -->
+          <div class="partner-tabs" role="tablist" aria-label="Partner type" data-reveal>
+            <button type="button" role="tab" id="tab-industry"
+              class="partner-tab is-active" aria-selected="true"
+              aria-controls="panel-industry">
+              Industry <span class="partner-count">3</span>
+            </button>
+            <button type="button" role="tab" id="tab-local"
+              class="partner-tab" aria-selected="false" tabindex="-1"
+              aria-controls="panel-local">
+              Local <span class="partner-count">2</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: INDUSTRY -->
+          <div class="industry-partners partner-panel" id="panel-industry"
+            role="tabpanel" aria-labelledby="tab-industry">
+            <a href="https://www.sutd.edu.sg/" target="_blank" rel="noopener noreferrer" class="partner-card">
               <div class="partner-logo">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="/assets/singapore-university.avif"
-                  alt="Singapore University of Technology and Design"
-                />
+                <img loading="lazy" decoding="async" src="/assets/singapore-university.avif"
+                  alt="Singapore University of Technology and Design" />
               </div>
               <div class="partner-info">
                 <h3>Singapore University of Technology and Design</h3>
+                <p class="partner-desc">A Singapore university blending design, AI and technology to solve real-world problems.</p>
                 <div class="partner-line"></div>
               </div>
             </a>
 
-            <a
-              href="https://www.westonrobot.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="partner-card"
-            >
+            <a href="https://www.westonrobot.com/" target="_blank" rel="noopener noreferrer" class="partner-card">
               <div class="partner-logo">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="/assets/weston.png"
-                  alt="Weston Robot"
-                />
+                <img loading="lazy" decoding="async" src="/assets/weston.png" alt="Weston Robot" />
               </div>
               <div class="partner-info">
                 <h3>Weston Robot</h3>
+                <p class="partner-desc">A Singapore robotics company that helps industries deploy robots faster.</p>
                 <div class="partner-line"></div>
               </div>
             </a>
 
-            <a
-              href="https://www.verkada.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="partner-card"
-            >
+            <a href="https://www.verkada.com/" target="_blank" rel="noopener noreferrer" class="partner-card">
               <div class="partner-logo">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="/assets/verkada.avif"
-                  alt="Verkada"
-                />
+                <img loading="lazy" decoding="async" src="/assets/verkada.avif" alt="Verkada" />
               </div>
               <div class="partner-info">
                 <h3>Verkada</h3>
+                <p class="partner-desc">A cloud security platform that unites cameras, access control and sensors with AI.</p>
                 <div class="partner-line"></div>
               </div>
             </a>
           </div>
 
-          <!-- LOCAL PARTNERS -->
-          <div class="local-partner-section">
-            <div class="local-partner-heading">
-              <span data-reveal="style--reveal-delay 120ms"
-                >Our Local Partners</span
-              >
-              <h2 data-reveal>Working Together Locally</h2>
-              <p data-reveal>
-                Building strong local partnerships to deliver innovative
-                solutions and create lasting impact within our communities.
-              </p>
-            </div>
+          <!-- PANEL 2: LOCAL -->
+          <div class="local-partners-grid partner-panel" id="panel-local"
+            role="tabpanel" aria-labelledby="tab-local" hidden>
+            <a href="https://integritechbuilders.com/" target="_blank" rel="noopener noreferrer" class="local-partner-card">
+              <div class="local-partner-logo">
+                <img loading="lazy" decoding="async" src="/assets/integritech.jpg"
+                  alt="Integritech Builders Solutions Inc." />
+              </div>
+              <div class="local-partner-info">
+                <h3>Integritech Builders Solutions Inc.</h3>
+                <p class="partner-desc">A Philippine engineering firm delivering MEPFS, CCTV, HVAC and fire alarm systems.</p>
+                <div class="local-partner-line"></div>
+              </div>
+            </a>
 
-            <!-- LOCAL PARTNER CARDS -->
-            <div class="local-partners-grid" data-reveal>
-              <!-- INTEGRITECH -->
-              <a
-                href="https://integritechbuilders.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="local-partner-card"
-              >
-                <div class="local-partner-logo">
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src="/assets/integritech.jpg"
-                    alt="Integritech Builders Solutions Inc."
-                  />
-                </div>
-                <div class="local-partner-info">
-                  <h3>Integritech Builders Solutions Inc.</h3>
-                  <div class="local-partner-line"></div>
-                </div>
-              </a>
-
-              <!-- ACUBE TECHNOLOGIES -->
-              <div class="local-partner-card">
-                <div class="local-partner-logo">
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src="/assets/acube.jpg"
-                    alt="ACube Technologies Inc."
-                  />
-                </div>
-                <div class="local-partner-info">
-                  <h3>ACube Technologies Inc.</h3>
-                  <div class="local-partner-line"></div>
-                </div>
+            <div class="local-partner-card">
+              <div class="local-partner-logo">
+                <img loading="lazy" decoding="async" src="/assets/acube.jpg"
+                  alt="ACube Technologies Inc." />
+              </div>
+              <div class="local-partner-info">
+                <h3>ACube Technologies Inc.</h3>
+                <p class="partner-desc">A Philippine tech company offering IoT, automation, and AI and robotics training.</p>
+                <div class="local-partner-line"></div>
               </div>
             </div>
           </div>
@@ -939,6 +899,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="/js/layout.js" defer></script>
+    <script src="/js/animation.js" defer></script>
 
     <script src="/js/index.js"></script>
   </body>
