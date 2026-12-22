@@ -208,6 +208,34 @@
     });
   }
 
+    /* ---------- Sticky header behaviour ----------
+     - Solid background once the page is scrolled
+     - Hides when scrolling down, reappears when scrolling up
+     - Never hides while the mobile menu is open */
+  /* ---------- Sticky header behaviour ----------
+     Always visible. Turns solid navy once the page is scrolled. */
+  function initStickyHeader(header) {
+    var ticking = false;
+
+    function update() {
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+
+    update();
+  }
+
   function mount(slot, html) {
     var tpl = document.createElement("template");
     tpl.innerHTML = html.trim();
@@ -232,6 +260,7 @@
         if (name === "topbar") {
           markCurrentPage(node);
           initMobileMenu(node);
+          initStickyHeader(node);
         }
         if (name === "footer") {
           node.querySelectorAll("[data-year]").forEach(function (el) {

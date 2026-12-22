@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* keeps #anchor sections from sitting under the header */
 }
 
 body {
@@ -23,20 +24,40 @@ body {
 
 /* Default topbar: solid bar in normal flow (inner pages). */
 .site {
-  position: relative;
+  position: sticky;
+  top: 0;
   background-color: #14213d;
   padding: 0 60px;
   z-index: 1000;
+  transition:
+    transform 0.35s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* Overlay variant (home page): floats transparently over the hero video.
    Enabled with <div data-include="topbar" data-variant="overlay"></div> */
 .site--overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   background-color: transparent;
+}
+
+/* After scrolling: same dark tint as the hero, but see-through */
+.site.is-scrolled {
+  --header-tint: 0.55; /* 0 = fully clear, 1 = solid. Try 0.4 to 0.7 */
+
+  background-color: rgba(5, 7, 28, var(--header-tint));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: none;
+}
+
+/* Solid while the mobile menu is open, even at the top of the home page */
+.site:has(.mobile-menu.open) {
+  background-color: #14213d;
 }
 
 /* Reserve the bar's height while layout.js loads it (avoids a jump). */

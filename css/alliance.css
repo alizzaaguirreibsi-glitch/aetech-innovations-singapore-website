@@ -166,15 +166,16 @@ main {
 
 .join-intro h1 {
   margin-bottom: 22px;
-  font-size: clamp(44px, 5.2vw, 76px);
-  line-height: 0.98;
-  font-weight: 300;
-  letter-spacing: -3px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
 .join-intro h1 span {
   display: block;
-  color: var(--accent);
+  color: var(--accent); 
   font-weight: 500;
 }
 
@@ -199,6 +200,10 @@ main {
   min-height: 0;
   width: 100%;
   overflow: hidden;
+}
+
+.reach text {
+  font-family: "JetBrains Mono", Consolas, monospace;
 }
 
 /* ---------- Right: compact form card ---------- */
@@ -658,10 +663,6 @@ main {
     padding: 0 20px;
   }
 
-  .join-intro h1 {
-    letter-spacing: -2px;
-  }
-
   .join-card {
     max-width: none;
     padding: 26px 20px 30px;
@@ -675,5 +676,12 @@ main {
   .hint {
     display: block;
     margin: 2px 0 0;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .join-intro h1 {
+    font-size: clamp(26px, 7.5vw, 40px);
   }
 }

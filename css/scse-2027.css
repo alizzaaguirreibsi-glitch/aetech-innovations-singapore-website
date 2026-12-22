@@ -4,6 +4,12 @@
 .scse {
   --page-margin: 8vw; /* left and right margin of the whole page */
   --hero-img-w: 34vw; /* hero image width (frame included) */
+  --hero-title-size: 62px;
+  --hero-sub-size: 24px;
+  --font-head: "JetBrains Mono", Consolas, monospace;
+  --font-body: Arial, Helvetica, sans-serif;
+  --section-title-size: 36px; /* section titles, e.g. "Where city needs meet..." */
+  --scale-size: 30px;         /* the "Expect 150,000+ visits..." sentence */
   --hero-img-h: 66vh; /* hero image height (frame included) */
   --hero-tint: rgba(
     255,
@@ -47,11 +53,11 @@
 .scse h3,
 .scse dt,
 .scse summary {
-  font-family: Outfit, sans-serif;
+  font-family: var(--font-head);
   margin: 0;
 }
 .scse h2 {
-  font-size: clamp(30px, 3.6vw, 44px);
+  font-size: var(--section-title-size);
   font-weight: 600;
   line-height: 1.1;
   margin-bottom: 20px;
@@ -84,6 +90,23 @@
 .scse .site {
   padding-inline: var(--page-margin);
 }
+
+/* Sticky header after scrolling: light glass instead of the dark hero tint */
+.scse .site--overlay.is-scrolled {
+  --header-tint: 0.8; /* 0 = clear, 1 = solid white. Try 0.65 to 0.9 */
+
+  background-color: rgba(255, 255, 255, var(--header-tint));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(22, 33, 58, 0.12);
+}
+
+/* Mobile: while the menu is open, keep the bar solid white
+   (the dark hamburger would vanish on navy) */
+.scse .site--overlay:has(.mobile-menu.open) {
+  background-color: #ffffff;
+}
+
 .scse .site--overlay {
   border-bottom: 4px solid transparent;
   border-image: var(--grad) 1;
@@ -125,9 +148,10 @@
   display: inline-block;
   padding: 15px 30px;
   border-radius: var(--radius-pill);
-  font:
-    600 17px Outfit,
-    sans-serif;
+  font-family: Arial, Helvetica, sans-serif;  
+  font-size: 15px;                            
+  font-weight: 500;                           
+  letter-spacing: 0.3px;                      
   text-decoration: none;
   border: 2px solid transparent;
   transition:
@@ -172,18 +196,22 @@
   align-items: start;
 }
 .scse h1 {
-  font-size: clamp(80px, min(8vw, 10vh), 110px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: var(--hero-title-size);
+  font-weight: 600;                       
+  line-height: 1.2;                       
+  letter-spacing: -0.03em;                
   margin-bottom: clamp(8px, 1.6vh, 16px);
 }
+
 .scse-theme-line {
-  font:
-    300 clamp(18px, 3.5vh, 32px)/1.25 Outfit,
-    sans-serif;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: var(--hero-sub-size);
+  font-weight: 500;
+  line-height: 1.25;
   margin-bottom: clamp(10px, 2vh, 20px);
 }
+
 .scse-desc {
   font-size: clamp(18px, 2.2vh, 20px);
   line-height: 1.6;
@@ -193,7 +221,6 @@
 }
 .scse-hero .scse-btn {
   padding: clamp(10px, 1.9vh, 15px) 28px;
-  font-size: clamp(15px, 2.1vh, 17px);
 }
 .scse-count {
   display: flex;
@@ -335,10 +362,11 @@
   line-height: 1.25;
 }
 .scse-scale {
-  font:
-    300 clamp(26px, 3.2vw, 42px)/1.3 Outfit,
-    sans-serif;
-  max-width: 30ch;
+  font-family: var(--font-head);
+  font-size: var(--scale-size);
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 40ch;
   margin-bottom: 8px;
 }
 .scse-scale b {
@@ -378,7 +406,7 @@
   border-radius: var(--radius-card);
 }
 .scse-panels h3 {
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: 22px;
   font-weight: 700;
 }
 .scse-panels p {
@@ -520,6 +548,17 @@
     order: -1; /* image first, list underneath */
     min-height: 0;
     aspect-ratio: 16 / 10;
+  }
+
+  .scse {
+  --page-margin: 20px;
+  --hero-title-size: 34px; 
+  }
+
+  .scse {
+    --page-margin: 20px;
+    --hero-title-size: 34px;
+    --hero-sub-size: 16px;
   }
 }
 
@@ -1420,4 +1459,12 @@
   .pin .ring {
     animation: none;
   }
+}
+
+@media (max-width: 650px) {
+  .scse h1 { font-size: clamp(26px, 7.5vw, 40px); }
+}
+
+@media (max-width: 480px) {
+  .scse { --hero-title-size: 28px; }
 }

@@ -41,7 +41,7 @@
       const opacity = a <= 1 ? 1 - a * 0.25 : Math.max(0, 0.75 - (a - 1) * 0.75);
 
       card.style.transform =
-        "translateY(calc(-50% + " + d * 106 + "%)) scale(" + scale + ")";
+        "translateY(calc(-50% + " + d * 102 + "%)) scale(" + scale + ")";
       card.style.opacity = opacity;
       card.style.zIndex = 10 - Math.round(a * 3);
       card.style.setProperty("--on", Math.max(0, 1 - a * 1.6));

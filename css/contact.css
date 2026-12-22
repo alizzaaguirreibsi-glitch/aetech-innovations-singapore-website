@@ -556,6 +556,22 @@ textarea {
   border-image: none;
 }
 
+/* Sticky header after scrolling: light glass instead of the dark hero tint */
+.contact .site--overlay.is-scrolled {
+  --header-tint: 0.8; /* 0 = clear, 1 = solid white. Try 0.65 to 0.9 */
+
+  background-color: rgba(255, 255, 255, var(--header-tint));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(20, 33, 61, 0.12);
+}
+
+/* Mobile: while the menu is open, keep the bar solid white
+   (the dark hamburger would vanish on navy) */
+.contact .site--overlay:has(.mobile-menu.open) {
+  background-color: #ffffff;
+}
+
 /* dark menu text */
 .contact .site--overlay .nav-links > li > a:not(.contact-btn) {
   color: #14213d;
@@ -578,3 +594,23 @@ textarea {
   }
 }
 
+/* Contact hero heading: same style as the home page hero */
+.contact-intro h2 {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(30px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 650px) {
+  .contact-intro h2 {
+    font-size: clamp(26px, 7.5vw, 40px);
+  }
+}
+
+.contact-form-card h1 {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
